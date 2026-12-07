@@ -1,0 +1,150 @@
+name: "MetaRang Core: Zero-Touch Auto-Detect Stack CI"
+
+on:
+  workflow_call:
+    inputs:
+      ci_profile:
+        description: "Optional override (auto, node, golang, php-laravel, solidity-foundry, python, static-assets)"
+        required: false
+        type: string
+        default: "auto"
+
+jobs:
+  detect-stack:
+    runs-on: ubuntu-latest
+    outputs:
+      has_node: ${{ steps.scan.outputs.has_node }}
+      has_go: ${{ steps.scan.outputs.has_go }}
+      has_php: ${{ steps.scan.outputs.has_php }}
+      has_foundry: ${{ steps.scan.outputs.has_foundry }}
+      has_python: ${{ steps.scan.outputs.has_python }}
+      has_json_assets: ${{ steps.scan.outputs.has_json_assets }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Detect Repository Technology Stack
+        id: scan
+        shell: bash
+        run: |
+          echo "has_node=$( [ -f package.json ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_go=$( [ -f go.mod ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_php=$( [ -f composer.json ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_foundry=$( [ -f foundry.toml ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_python=$( ( [ -f pyproject.toml ] || [ -f requirements.txt ] ) && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "has_json_assets=$( find . -maxdepth 3 -name '*.json' -o -name '*.geojson' | grep -q . && echo true || echo false )" >> "$GITHUB_OUTPUT"
+
+  ci-node:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_node == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install Dependencies
+        run: npm ci || npm install
+      - name: Lint, Typecheck, Test & Build (Hard Gate)
+        run: |
+          npm run lint --if-present
+          npm run typecheck --if-present
+          npm test --if-present
+          npm run build --if-present
+
+  ci-golang:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: "go.mod"
+      - name: Go Vet & Race Tests (Hard Gate)
+        run: |
+          go vet ./...
+          go test -race -v ./...
+
+  ci-php-laravel:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_php == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, xml, pdo, pdo_sqlite
+      - name: Composer Install & Test (Hard Gate)
+        run: |
+          composer install --no-interaction --prefer-dist
+          if [ -f artisan ]; then php artisan test; elif [ -f vendor/bin/phpunit ]; then vendor/bin/phpunit; fi
+
+  ci-solidity-foundry:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_foundry == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Forge Build & Test (Hard Gate)
+        run: |
+          forge build --sizes
+          forge test -vvv
+
+  ci-python:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_python == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install & Run Pytest / Syntax Check
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          python -m compileall -q .
+          if command -v pytest >/dev/null 2>&1; then pytest; fi
+
+  ci-assets-json-check:
+    needs: detect-stack
+    if: needs.detect-stack.outputs.has_json_assets == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON & GeoJSON Integrity
+        run: |
+          python3 -c '
+          import glob, json, sys
+          bad = []
+          for pat in ("*.json", "**/*.json", "**/*.geojson"):
+              for fp in glob.glob(pat, recursive=True):
+                  if "node_modules/" in fp or ".git/" in fp:
+                      continue
+                  try:
+                      json.load(open(fp, encoding="utf-8"))
+                  except Exception as e:
+                      bad.append((fp, str(e)))
+          if bad:
+              print("Invalid JSON/GeoJSON files:", bad)
+              sys.exit(1)
+          print("All JSON/GeoJSON files validated successfully.")
+          '
+
+  ci-summary-gate:
+    needs: [detect-stack, ci-node, ci-golang, ci-php-laravel, ci-solidity-foundry, ci-python, ci-assets-json-check]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enforce 100% Test Pass Hard Gate
+        run: |
+          for res in "${{ needs.ci-node.result }}" "${{ needs.ci-golang.result }}" "${{ needs.ci-php-laravel.result }}" "${{ needs.ci-solidity-foundry.result }}" "${{ needs.ci-python.result }}" "${{ needs.ci-assets-json-check.result }}"; do
+            if [ "$res" = "failure" ] || [ "$res" = "cancelled" ]; then
+              echo "One or more required CI test jobs failed."
+              exit 1
+            fi
+          done
+          echo "All applicable stack CI suites passed 100%."

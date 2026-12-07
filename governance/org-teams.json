@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "organization": "WORLD-OF-METARANG",
+  "plan": "GitHub Free (Open-Source Public Organization)",
+  "rbac_legend": {
+    "admin": "Full repository & governance administration + emergency override",
+    "maintain": "Manage issues, PRs, releases, /assign commands, merge approvals",
+    "push": "Push to feature branches & collaborate on staging",
+    "triage": "Triage issues, apply labels, review concepts & content"
+  },
+  "teams": [
+    {
+      "name": "Leadership & Governance",
+      "slug": "leadership",
+      "description": "Executive strategy, Board of Directors, and Core Architecture | هیئت‌مدیره، مدیریت ارشد و معماران هسته متارنگ",
+      "privacy": "closed",
+      "default_repo_role": "admin",
+      "children": [
+        {
+          "name": "Board of Directors",
+          "slug": "board-of-directors",
+          "legacy_name": "Board of Directors",
+          "description": "Strategic oversight & executive governance | هیئت‌مدیره",
+          "default_repo_role": "admin"
+        },
+        {
+          "name": "Management",
+          "slug": "management",
+          "legacy_name": "Management",
+          "description": "Executive operations & cross-team coordination | مدیریت اجرایی",
+          "default_repo_role": "maintain"
+        },
+        {
+          "name": "Core Architects",
+          "slug": "core-architects",
+          "legacy_name": "(New Core Role)",
+          "description": "System architecture, Tech Gate approval & emergency override | معماران ارشد سیستم",
+          "default_repo_role": "admin"
+        }
+      ]
+    },
+    {
+      "name": "Git Operations & Security",
+      "slug": "governance-ops",
+      "description": "GitHub automation, CI/CD governance, and Pre-Merge Security Red Team | حاکمیت گیت، اتوماسیون و امنیت",
+      "privacy": "closed",
+      "default_repo_role": "maintain",
+      "children": [
+        {
+          "name": "Git Management",
+          "slug": "gov-git-ops",
+          "legacy_name": "Git Management",
+          "description": "Organization automation, Task-Hub, Releases & CI/CD governance | مدیریت گیت و اتوماسیون",
+          "default_repo_role": "admin"
+        },
+        {
+          "name": "Security & Red Team",
+          "slug": "sec-redteam",
+          "legacy_name": "Security",
+          "description": "Security-Gate, SAST/DAST, smart contract audits & HTTP/3 | امنیت سایبری و تیم قرمز",
+          "default_repo_role": "maintain"
+        }
+      ]
+    },
+    {
+      "name": "Engineering & Development",
+      "slug": "development",
+      "legacy_name": "Development",
+      "description": "Core software engineering across Frontend, Backend & Blockchain | دپارتمان مهندسی و توسعه نرم‌افزار",
+      "privacy": "closed",
+      "default_repo_role": "push",
+      "children": [
+        {
+          "name": "Frontend Engineering",
+          "slug": "eng-frontend",
+          "legacy_name": "(Split from Development)",
+          "description": "Next.js 16, React 19, Vite, Three.js, MapLibre & Playwright | مهندسی فرانت‌اند",
+          "default_repo_role": "maintain"
+        },
+        {
+          "name": "Backend & Microservices",
+          "slug": "eng-backend",
+          "legacy_name": "Backend",
+          "description": "Go 1.26, gRPC, Laravel 13, Redis, SSO & i18n | بک‌اند و میکروسرویس",
+          "default_repo_role": "maintain"
+        },
+        {
+          "name": "Blockchain & Smart Contracts",
+          "slug": "eng-blockchain",
+          "legacy_name": "Blockchain Developer",
+          "description": "Solidity 0.8.24, Foundry, OpenZeppelin v5, Uniswap V3 & DAO | بلاک‌چین و قرارداد هوشمند",
+          "default_repo_role": "maintain"
+        }
+      ]
+    },
+    {
+      "name": "AI & Autonomous Agents",
+      "slug": "ai-division",
+      "description": "MCP servers, semi-intelligent NPCs, prompt engineering & AI media | دپارتمان هوش مصنوعی و ایجنت‌ها",
+      "privacy": "closed",
+      "default_repo_role": "push",
+      "children": [
+        {
+          "name": "AI Developers",
+          "slug": "ai-core",
+          "legacy_name": "AI Developer",
+          "description": "LLM backends, RAG, Ollama, LiveKit, PyTorch & FastAPI | توسعه‌دهندگان هوش مصنوعی",
+          "default_repo_role": "maintain"
+        },
+        {
+          "name": "AI Agent Developers",
+          "slug": "ai-agents",
+          "legacy_name": "AI Agent Developer",
+          "description": "MCP Server, autonomous workflows & Gemini Spec Gate | توسعه‌دهندگان ایجنت هوشمند",
+          "default_repo_role": "maintain"
+        },
+        {
+          "name": "Prompt Engineering",
+          "slug": "ai-prompt-engineering",
+          "legacy_name": "Prompt Engineer",
+          "description": "Structured prompt systems, challenges & evaluation rubrics | مهندسی پرامپت",
+          "default_repo_role": "triage"
+        },
+        {
+          "name": "AI Content Creation",
+          "slug": "ai-content-creation",
+          "legacy_name": "AI Content Creation",
+          "description": "AI-assisted architectural & media pipelines | تولید محتوای هوشمند",
+          "default_repo_role": "triage"
+        }
+      ]
+    },
+    {
+      "name": "3D Worlds, Gaming & Smart City",
+      "slug": "spatial-3d-division",
+      "description": "Unity 6 multiverse, dedicated servers, 3D assets, urban design & GIS | دنیای سه‌بعدی، بازی و شهر هوشمند",
+      "privacy": "closed",
+      "default_repo_role": "push",
+      "children": [
+        {
+          "name": "Game Development",
+          "slug": "world-game-dev",
+          "legacy_name": "Game Development",
+          "description": "Unity 6 (6000.2.6f2), C#, WebGL, Quest 3 & Dedicated Servers | توسعه بازی و یونیتی ۶",
+          "default_repo_role": "maintain"
+        },
+        {
+          "name": "3D Modeling",
+          "slug": "world-3d-modeling",
+          "legacy_name": "3D Modeling",
+          "description": "Blender, GLB/KTX2 asset pipeline & 3D marketplace | مدل‌سازی سه‌بعدی",
+          "default_repo_role": "maintain"
+        },
+        {
+          "name": "3D Urban Design",
+          "slug": "world-3d-urban",
+          "legacy_name": "3D Urban Design",
+          "description": "Spatial planning, islands, parcels & architectural layouts | طراحی شهری سه‌بعدی",
+          "default_repo_role": "push"
+        },
+        {
+          "name": "Smart City Development",
+          "slug": "world-smart-city",
+          "legacy_name": "Smart City Development",
+          "description": "Meli-MAP, GIS vector tiles, PostGIS & digital real estate | توسعه شهر هوشمند و GIS",
+          "default_repo_role": "maintain"
+        }
+      ]
+    },
+    {
+      "name": "Design, Concept & Media",
+      "slug": "product-design-media",
+      "description": "Design System, spatial UI/UX, concept art & community media | طراحی، کانسپت و رسانه",
+      "privacy": "closed",
+      "default_repo_role": "triage",
+      "children": [
+        {
+          "name": "UI-UX Design System",
+          "slug": "design-ui-ux",
+          "legacy_name": "UI-UX",
+          "description": "Figma Design System, Mobile/Web/VR UX, RTL/LTR & Tokens | رابط و تجربه کاربری",
+          "default_repo_role": "maintain"
+        },
+        {
+          "name": "Concept Creators",
+          "slug": "design-concept",
+          "legacy_name": "Concept Creator",
+          "description": "Visual concepts, lore, worlds & architectural briefs | خلق کانسپت و ایده‌پردازی",
+          "default_repo_role": "triage"
+        },
+        {
+          "name": "Content & Social Media",
+          "slug": "media-content",
+          "legacy_name": "Content & Social Media",
+          "description": "Technical communications, i18n localization & open-source outreach | محتوا و شبکه‌های اجتماعی",
+          "default_repo_role": "triage"
+        }
+      ]
+    }
+  ]
+}
