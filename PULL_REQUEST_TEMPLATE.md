@@ -1,8 +1,8 @@
 ## شناسه و اتصال تسک | Task Metadata (Required / الزامی)
 
-- **Task-UID:** `TASK-UID-HERE` *(مثال: `EP-01-FE`)*
-- **Citizen-ID:** `HM-0000000` *(شناسه شهروندی متارنگ جهت ثبت در رزومه بین‌المللی)*
-- **Linked Issue:** Closes #
+- Task-UID: `TASK-UID-HERE` *(مثال: `EP-01-FE`)*
+- Citizen-ID: `HM-0000000` *(شناسه شهروندی متارنگ جهت ثبت در رزومه بین‌المللی)*
+- Linked Issue: Closes WORLD-OF-METARANG/task-hub# *(یا `Closes #<N>` برای ایشوی داخلی همین مخزن)*
 
 ---
 
@@ -19,5 +19,5 @@
 ---
 
 ## تعهدنامه حقوقی و لایسنس متن‌باز | DCO & Open-Source License Agreement (Required / الزامی)
-- [x] **DCO Sign-Off:** تأیید می‌کنم این کد/اثر حاصل کار اصیل من است و حق قانونی انتشار آن را دارم. (`Signed-off-by`)
-- [x] **License Agreement:** می‌پذیرم مشارکت من تحت لایسنس رسمی این مخزن (`GNU AGPL-3.0` / `MIT` / `CC BY-NC-SA 4.0`) منتشر شده و گزارش KPI آن در دفتر کل `WORLD-OF-METARANG/task-hub` ثبت شود.
+- [ ] **DCO Sign-Off:** تأیید می‌کنم این کد/اثر حاصل کار اصیل من است و حق قانونی انتشار آن را دارم. (`Signed-off-by`)
+- [ ] **License Agreement:** می‌پذیرم مشارکت من تحت لایسنس رسمی این مخزن (`GNU AGPL-3.0` / `MIT` / `CC BY-NC-SA 4.0`) منتشر شده و گزارش KPI آن در دفتر کل `WORLD-OF-METARANG/task-hub` ثبت شود.
