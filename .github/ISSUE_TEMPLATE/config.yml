@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ثبت تسک یا فیچر جدید / New Task or Feature
+    url: https://github.com/WORLD-OF-METARANG/task-hub/issues/new/choose
+    about: تمامی تسک‌ها و فیچرها فقط باید از طریق مخزن مرکزی task-hub ثبت شوند.

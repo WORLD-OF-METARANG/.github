@@ -1,0 +1,16 @@
+name: گزارش باگ / Bug Report
+description: فقط برای گزارش خطای فنی در این مخزن (ثبت تسک و فیچر غیرمجاز است)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: شرح باگ و مراحل بازتولید (Description & Steps)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: رفتار مورد انتظار (Expected Behavior)
+    validations:
+      required: true
