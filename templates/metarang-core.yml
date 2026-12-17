@@ -11,6 +11,8 @@ on:
     types: [opened, edited, synchronize, reopened, labeled]
   push:
     branches: [main]
+  issues:
+    types: [opened, reopened]
 
 jobs:
   governance:
