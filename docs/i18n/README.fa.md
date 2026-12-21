@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-20T20:34:06Z | 46ac1c5b5fbf -->
+<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
 <div dir="rtl" lang="fa-IR" itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -7,17 +7,17 @@
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="fa-IR" />
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![41-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **زبان‌های رسمی (۷/۷):** [English](https://github.com/WORLD-OF-METARANG/.github/blob/main/profile/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ja.md)
 
-> **نقش معماری (`devops-cybersecurity` · `REPO-002`):** پروفایل قانونی سازمان در گیت‌هاب، استانداردهای پیش‌فرض سلامت جامعه، مانیفست‌های سلسله‌مراتبی RBAC تیم‌ها و مرکز ابزارهای خط فرمان پیکربندی برای تمام **۴۰ مخزن فعال** **متاورس رنگ (متارنگ)**.
+> **نقش معماری (`devops-cybersecurity` · `REPO-002`):** پروفایل قانونی سازمان در گیت‌هاب، استانداردهای پیش‌فرض سلامت جامعه، مانیفست‌های سلسله‌مراتبی RBAC تیم‌ها و مرکز ابزارهای خط فرمان پیکربندی برای تمام **۴۱ مخزن فعال** **متاورس رنگ (متارنگ)**.
 <!-- METARANG-7LANG-HEADER-END -->
 
 <!-- METARANG-ARCH-BANNER-START -->
 <div align="center">
 
-### نقشه زنده معماری عصبی سه‌بعدی (۴۰ مخزن و ۸ چرخه خودکار)
+### نقشه زنده معماری عصبی سه‌بعدی (۴۱ مخزن و ۸ چرخه خودکار)
 
 <a href="https://world-of-metarang.github.io/task-hub/architecture/">
   <img src="https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main/docs/architecture/preview.png" alt="WORLD-OF-METARANG Live 3D Neural Architecture Map" width="92%" />
@@ -44,15 +44,15 @@
 
 ---
 
-## ۱. نقش معماری، ۷ حوزه مهندسی ۴۰ مخزنی و طبقه‌بندی حاکمیتی چهاربعدی
+## ۱. نقش معماری، ۷ حوزه مهندسی ۴۱ مخزنی و طبقه‌بندی حاکمیتی چهاربعدی
 
-**متاورس رنگ (متارنگ)** یک اکوسیستم بین‌المللی و متن‌باز دنیای موازی سه‌بعدی است که با راهبری **هلدینگ زنجیره تأمین بهشت** (تأسیس ۱۳۸۸ / ۲۰۰۹ میلادی؛ آغاز پروژه فروردین ۱۴۰۰ / آوریل ۲۰۲۱؛ اولین راه‌اندازی عملیاتی آبان ۱۴۰۱ / نوامبر ۲۰۲۲) توسعه می‌یابد. تمام لایه‌های این شبکه فرامقیاس—از پورتال‌های Next.js/React و میکروسرویس‌های Go گرفته تا **احراز هویت یکپارچه تونل زمان (SSO)**، سرویس‌های Laravel، جهان‌های سه‌بعدی Unity 6، قراردادهای هوشمند Solidity، ایجنت‌های AI/MCP و **دروازه‌های چهارگانه بدون استثنای ci-actions@v2**—به‌صورت کاملاً شفاف و متن‌باز در قالب **۴۰ مخزن فعال** مهندسی می‌شوند.
+**متاورس رنگ (متارنگ)** یک اکوسیستم بین‌المللی و متن‌باز دنیای موازی سه‌بعدی است که با راهبری **هلدینگ زنجیره تأمین بهشت** (تأسیس ۱۳۸۸ / ۲۰۰۹ میلادی؛ آغاز پروژه فروردین ۱۴۰۰ / آوریل ۲۰۲۱؛ اولین راه‌اندازی عملیاتی آبان ۱۴۰۱ / نوامبر ۲۰۲۲) توسعه می‌یابد. تمام لایه‌های این شبکه فرامقیاس—از پورتال‌های Next.js/React و میکروسرویس‌های Go گرفته تا **احراز هویت یکپارچه تونل زمان (SSO)**، سرویس‌های Laravel، جهان‌های سه‌بعدی Unity 6، قراردادهای هوشمند Solidity، ایجنت‌های AI/MCP و **دروازه‌های چهارگانه بدون استثنای ci-actions@v2**—به‌صورت کاملاً شفاف و متن‌باز در قالب **۴۱ مخزن فعال** مهندسی می‌شوند.
 
 مخزن **`WORLD-OF-METARANG/.github`** (`REPO-002` / شناسه عملیاتی `REPO-037`) نقش **هسته قانونی سطح صفر (`Tier-0-Constitutional`)** سازمان را ایفا می‌کند. این مخزن صفحه رسمی سازمان (`profile/README.md`) را منتشر می‌سازد، فایل‌های پیش‌فرض سلامت جامعه (`CODE_OF_CONDUCT.md`، `CONTRIBUTING.md`، `SECURITY.md`، `PULL_REQUEST_TEMPLATE.md` و `.github/ISSUE_TEMPLATE/{config,bug_report}.yml`) را در سطح کل سازمان توزیع می‌کند، ساختار سلسله‌مراتبی دسترسی تیم‌ها (`governance/org-teams.json` شامل ۶ بخش والد و ۱۹ تیم فرزند) و نقشه مهاجرت ۲۹ مخزن پیشین (`governance/repo-migration-map.json`) را نگهداری می‌کند، قالب ورک‌فلو (`templates/metarang-core.yml`) را میزبانی می‌نماید و ۳ اسکریپت مدیریت سازمانی پایتون (`302` خط کد) را برای تعامل با GitHub REST API فراهم می‌آورد.
 
-### ۱.۱ هفت حوزه علمی و مهندسی (تمام ۴۰ مخزن فعال)
+### ۱.۱ هفت حوزه علمی و مهندسی (تمام ۴۱ مخزن فعال)
 
-| حوزه علمی-مهندسی | مخازن فعال (مجموع ۴۰ مخزن) | پشته فناوری و دامنه معماری |
+| حوزه علمی-مهندسی | مخازن فعال (مجموع ۴۱ مخزن) | پشته فناوری و دامنه معماری |
 | :--- | :--- | :--- |
 | **۱. طراحی UI/UX، فضایی و رسانه (۲)** | `ui-ux`, `metarang-media` | سیستم طراحی Figma، تجربه کاربری وب/موبایل/VR، استاندارد RTL/LTR، اتوماسیون رسانه |
 | **۲. فرانت‌اند مدرن (۶)** | `web-nextjs`, `app-reactjs`, `sso-web`, `shop-3d-web`, `faqhub-web`, `map-web` | Next.js 15–16، React 19، Vite 7–8، TypeScript 5.9، TailwindCSS 4، Three.js، MapLibre GL، Playwright |
@@ -61,6 +61,7 @@
 | **۵. بلاک‌چین، دیفای و DAO (۷)** | `token-psc`, `token-psd`, `contracts-citizen-levels`, `contracts-sovereign-assets`, `defi-uniswap-liquidity`, `blockchain-abi`, `dao-governance` | Solidity 0.8.24، Foundry، OpenZeppelin v5، استاندارد ERC-20/721/1155، Uniswap V3، Cloudflare Workers |
 | **۶. هوش مصنوعی، MCP و هوش کدبیس (۴)** | `ai-mcp-server`, `ai-npc-engine`, `code-graph`, `core-algorithms` | TypeScript MCP SDK 1.12، FastAPI، Django، LangChain، Ollama، LiveKit، PyTorch، نمایه‌ساز AST با Go |
 | **۷. امنیت، حاکمیت و عملیات خودکار (۸)** | `.github`, `ci-actions`, `task-hub`, `audit-engine`, `repo-topology`, `executive-specs`, `security-http3-api`, `github-bale-router` | موتور ۴ دروازه‌ای `ci-actions@v2`، تیم قرمز هوش مصنوعی و SAST/DAST، HTTP/3 QUIC/mTLS، موتور ممیزی ۴۰۸ سیگنالی |
+| `REPO-041` | [`WORLD-OF-METARANG/multiverse-foundation`](https://github.com/WORLD-OF-METARANG/multiverse-foundation) | `ai-mcp-graph` | هسته کامپایلر MFL (<۱۰۰۰ خط کد) و سنتزگر چهارلایه IoT | `AGPL-3.0-only` |
 
 ### ۱.۲ طبقه‌بندی حاکمیتی چهاربعدی (`AUDIT-v2026.12.19-R3`)
 
@@ -82,7 +83,7 @@
 
 ## ۲. معماری حاکمیت بین‌مخزنی سازمان و نمودارهای جریان
 
-گیت‌هاب به‌صورت بومی فایل‌های سلامت جامعه موجود در `WORLD-OF-METARANG/.github` را به تمام ۴۰ مخزن سازمان به ارث می‌رساند. فعال بودن `blank_issues_enabled: false` در `.github/ISSUE_TEMPLATE/config.yml` باعث می‌شود تمام پیشنهادهای تسک و قابلیت جدید از طریق `contact_links` به‌صورت قطعی به **`WORLD-OF-METARANG/task-hub`** (نقطه ورود متمرکز) هدایت شوند و مخازن کد صرفاً به گزارش باگ ساختاری (`bug_report.yml`) محدود بمانند. چهار یال شعاع انفجار (Blast-Radius) در `code-graph` این ارتباط را کنترل می‌کنند: `.github ← task-hub` (`redirects_all_feature_and_task_intake`)، `.github ← ci-actions` (`provisions_branch_protection_required_checks`)، `.github ← repo-topology` (`mirrors_org_team_and_repo_governance_metadata`) و `audit-engine ← .github` (`audits_org_profile_and_community_health_files`).
+گیت‌هاب به‌صورت بومی فایل‌های سلامت جامعه موجود در `WORLD-OF-METARANG/.github` را به تمام ۴۱ مخزن سازمان به ارث می‌رساند. فعال بودن `blank_issues_enabled: false` در `.github/ISSUE_TEMPLATE/config.yml` باعث می‌شود تمام پیشنهادهای تسک و قابلیت جدید از طریق `contact_links` به‌صورت قطعی به **`WORLD-OF-METARANG/task-hub`** (نقطه ورود متمرکز) هدایت شوند و مخازن کد صرفاً به گزارش باگ ساختاری (`bug_report.yml`) محدود بمانند. چهار یال شعاع انفجار (Blast-Radius) در `code-graph` این ارتباط را کنترل می‌کنند: `.github ← task-hub` (`redirects_all_feature_and_task_intake`)، `.github ← ci-actions` (`provisions_branch_protection_required_checks`)، `.github ← repo-topology` (`mirrors_org_team_and_repo_governance_metadata`) و `audit-engine ← .github` (`audits_org_profile_and_community_health_files`).
 
 ```mermaid
 flowchart TB
@@ -94,10 +95,10 @@ flowchart TB
         TPL["templates/metarang-core.yml\n(نیازمند همگام‌سازی P0 به ci-actions@v2)"]
     end
 
-    subgraph Ecosystem["۴۰ مخزن سازمان متارنگ"]
+    subgraph Ecosystem["۴۱ مخزن سازمان متارنگ"]
         HUB["task-hub\n(نقطه ورود متمرکز تسک‌ها)"]
         CI["ci-actions@v2\n(۴ دروازه بدون استثنا)"]
-        ALL["تمام ۴۰ مخزن WORLD-OF-METARANG\n(قالب‌های ارث‌بری‌شده و محافظت شاخه)"]
+        ALL["تمام ۴۱ مخزن WORLD-OF-METARANG\n(قالب‌های ارث‌بری‌شده و محافظت شاخه)"]
     end
 
     HEALTH -->|"ارث‌بری خودکار گیت‌هاب"| ALL
@@ -114,7 +115,7 @@ sequenceDiagram
     participant DotGH as WORLD-OF-METARANG/.github
     participant GHAPI as GitHub REST API (2022-11-28)
     participant Hub as WORLD-OF-METARANG/task-hub
-    participant Repos as ۴۰ مخزن سازمان
+    participant Repos as ۴۱ مخزن سازمان
 
     Admin->>DotGH: باز کردن ایشو در مخزن غیرهاب
     DotGH-->>Admin: هدایت تسک‌ها توسط ISSUE_TEMPLATE/config.yml به task-hub
@@ -230,7 +231,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 ## ۷. دروازه‌های چهارگانه بدون استثنای ci-actions@v2 و یافته‌های فعال ممیزی
 
-تمام ۴۰ مخزن **متاورس رنگ (متارنگ)** زیر پوشش **دروازه‌های چهارگانه بدون استثنای ci-actions@v2** (`WORLD-OF-METARANG/ci-actions`) قرار می‌گیرند: (۱) **`governance`** (استاندارد Conventional Commits، شناسه `Citizen-ID`، `Task-UID`، ابرداده `METARANG-HUB-META` و امضای `git commit -s` DCO)، (۲) **`auto-ci`** (لینت، بیلد، تست و اعتبارسنجی JSON/YAML)، (۳) **`security-gate`** (اسکن‌های مسدودکننده Gitleaks، Semgrep SAST و Trivy، پین ۴۰ کاراکتری Commit SHA برای اکشن‌های شخص ثالث، پایان خط LF و ممنوعیت کامل هرگونه حاشیه‌نویسی دورزدن اسکنرهای امنیتی)، و (۴) **`ai-spec-gate`** (`gemini-spec-hard-gate` با صف‌بندی ترتیبی `needs: [governance, security-gate]`).
+تمام ۴۱ مخزن **متاورس رنگ (متارنگ)** زیر پوشش **دروازه‌های چهارگانه بدون استثنای ci-actions@v2** (`WORLD-OF-METARANG/ci-actions`) قرار می‌گیرند: (۱) **`governance`** (استاندارد Conventional Commits، شناسه `Citizen-ID`، `Task-UID`، ابرداده `METARANG-HUB-META` و امضای `git commit -s` DCO)، (۲) **`auto-ci`** (لینت، بیلد، تست و اعتبارسنجی JSON/YAML)، (۳) **`security-gate`** (اسکن‌های مسدودکننده Gitleaks، Semgrep SAST و Trivy، پین ۴۰ کاراکتری Commit SHA برای اکشن‌های شخص ثالث، پایان خط LF و ممنوعیت کامل هرگونه حاشیه‌نویسی دورزدن اسکنرهای امنیتی)، و (۴) **`ai-spec-gate`** (`gemini-spec-hard-gate` با صف‌بندی ترتیبی `needs: [governance, security-gate]`).
 
 | شناسه یافته | شدت | محل دقیق در کد | مشاهده ممیزی تأییدشده (`AUDIT-v2026.12.19-R3`) |
 | :--- | :---: | :--- | :--- |
@@ -256,7 +257,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | :--- | :--- | :--- |
 | **`audit-engine`** | `catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md` | ممیزی خودکار ۴۰۸ سیگنالی، امتیازدهی آمادگی و انتشار نشان‌های زنده SVG. |
 | **`code-graph`** | `snapshots/repos/.github.symbols.json` | استخراج نمادهای AST و بررسی شعاع انفجار پیش از مرج. |
-| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | متادیتای مرجع ۴۰ مخزن و راهنمای استاندارد ایجنت‌های هوش مصنوعی. |
+| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | متادیتای مرجع ۴۱ مخزن و راهنمای استاندارد ایجنت‌های هوش مصنوعی. |
 | **`task-hub`** | `https://github.com/WORLD-OF-METARANG/task-hub` | نقطه ورود متمرکز تسک‌ها، دفترکل منصفانه امتیاز XP و رزومه بین‌المللی و نقشه سه‌بعدی. |
 | **`ci-actions`** | `https://github.com/WORLD-OF-METARANG/ci-actions` (`@v2`) | موتور متمرکز دروازه‌های چهارگانه بدون استثنای ci-actions@v2 و انتشار خودکار. |
 | **`ai-mcp-server`** | `https://mcp.metarang.com/mcp` | درگاه راه دور MCP برای ایجنت‌های هوشمند و ابزارهای خط فرمان. |

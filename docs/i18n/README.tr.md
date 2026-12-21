@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-20T20:34:06Z | 46ac1c5b5fbf -->
+<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -8,7 +8,7 @@
   <meta itemprop="inLanguage" content="tr-TR" />
 </div>
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![41-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Resmî Diller (7/7):** [English](https://github.com/WORLD-OF-METARANG/.github/blob/main/profile/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ja.md)
 
@@ -62,6 +62,7 @@
 | **5. Blokzincir, DeFi ve DAO (7)** | `token-psc`, `token-psd`, `contracts-citizen-levels`, `contracts-sovereign-assets`, `defi-uniswap-liquidity`, `blockchain-abi`, `dao-governance` | Solidity 0.8.24, Foundry, OpenZeppelin v5, ERC-20/721/1155, Uniswap V3, Cloudflare Workers |
 | **6. Yapay Zekâ, MCP ve Kod İstihbaratı (4)** | `ai-mcp-server`, `ai-npc-engine`, `code-graph`, `core-algorithms` | TypeScript MCP SDK 1.12, FastAPI, Django, LangChain, Ollama, LiveKit, PyTorch, Go AST İndeksleyici |
 | **7. Güvenlik, Yönetişim ve Sıfır Dokunuşlu Ops (8)** | `.github`, `ci-actions`, `task-hub`, `audit-engine`, `repo-topology`, `executive-specs`, `security-http3-api`, `github-bale-router` | `ci-actions@v2` 4 Kapılı Motor, SAST/DAST/AI Kırmızı Takım, HTTP/3 QUIC/mTLS, 408 Sinyalli Denetim Motoru |
+| `REPO-041` | [`WORLD-OF-METARANG/multiverse-foundation`](https://github.com/WORLD-OF-METARANG/multiverse-foundation) | `ai-mcp-graph` | <1.000 satırlık MFL mikro derleyicisi ve 4 katmanlı IoT sentezleyici | `AGPL-3.0-only` |
 
 ### 1.2 4B Yönetişim Taksonomisi ve Adli Temel Çizgi (`AUDIT-v2026.12.19-R3`)
 
@@ -83,7 +84,7 @@
 
 ## 2. Depolar Arası Organizasyon Yönetişim Mimarisi ve Akış Diyagramları
 
-GitHub, `WORLD-OF-METARANG/.github` içindeki sağlık dosyalarını 40 deponun tamamına doğal olarak miras bırakır. `.github/ISSUE_TEMPLATE/config.yml` içinde `blank_issues_enabled: false` zorunluluğu, tüm görev ve özellik taleplerini `contact_links` aracılığıyla tek giriş noktası olan **`WORLD-OF-METARANG/task-hub`** deposuna yönlendirir; kod depoları yalnızca yapılandırılmış hata bildirimlerine (`bug_report.yml`) ayrılır. `code-graph` dört etki yarıçapı (blast-radius) bağlantısı izler: `.github → task-hub` (`redirects_all_feature_and_task_intake`), `.github → ci-actions` (`provisions_branch_protection_required_checks`), `.github → repo-topology` (`mirrors_org_team_and_repo_governance_metadata`) ve `audit-engine → .github` (`audits_org_profile_and_community_health_files`).
+GitHub, `WORLD-OF-METARANG/.github` içindeki sağlık dosyalarını 41 deponun tamamına doğal olarak miras bırakır. `.github/ISSUE_TEMPLATE/config.yml` içinde `blank_issues_enabled: false` zorunluluğu, tüm görev ve özellik taleplerini `contact_links` aracılığıyla tek giriş noktası olan **`WORLD-OF-METARANG/task-hub`** deposuna yönlendirir; kod depoları yalnızca yapılandırılmış hata bildirimlerine (`bug_report.yml`) ayrılır. `code-graph` dört etki yarıçapı (blast-radius) bağlantısı izler: `.github → task-hub` (`redirects_all_feature_and_task_intake`), `.github → ci-actions` (`provisions_branch_protection_required_checks`), `.github → repo-topology` (`mirrors_org_team_and_repo_governance_metadata`) ve `audit-engine → .github` (`audits_org_profile_and_community_health_files`).
 
 ```mermaid
 flowchart TB
@@ -231,7 +232,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 ## 7. ci-actions@v2 Dörtlü Zorunlu Kalite Kapısı ve Aktif Adli Denetim Bulguları
 
-Tüm 40 depo **`WORLD-OF-METARANG/ci-actions@v2`** üzerinde birleşerek **ci-actions@v2 Dörtlü Zorunlu Kalite Kapısı** standardını uygular: (1) **`governance`** (Conventional Commits, `Citizen-ID`, `Task-UID`, `METARANG-HUB-META`, `git commit -s` DCO), (2) **`auto-ci`** (yığın lint/derleme/test/JSON doğrulaması), (3) **`security-gate`** (Gitleaks, Semgrep SAST, Trivy engelleyici taramaları, üçüncü taraf eylemlerde 40 karakterli Commit SHA sabitlemesi, LF satır sonları, satır içi güvenlik tarayıcı atlama ek açıklamalarının kesin yasağı) ve (4) **`ai-spec-gate`** (`needs: [governance, security-gate]` ile sıralı `gemini-spec-hard-gate`).
+Tüm 41 depo **`WORLD-OF-METARANG/ci-actions@v2`** üzerinde birleşerek **ci-actions@v2 Dörtlü Zorunlu Kalite Kapısı** standardını uygular: (1) **`governance`** (Conventional Commits, `Citizen-ID`, `Task-UID`, `METARANG-HUB-META`, `git commit -s` DCO), (2) **`auto-ci`** (yığın lint/derleme/test/JSON doğrulaması), (3) **`security-gate`** (Gitleaks, Semgrep SAST, Trivy engelleyici taramaları, üçüncü taraf eylemlerde 40 karakterli Commit SHA sabitlemesi, LF satır sonları, satır içi güvenlik tarayıcı atlama ek açıklamalarının kesin yasağı) ve (4) **`ai-spec-gate`** (`needs: [governance, security-gate]` ile sıralı `gemini-spec-hard-gate`).
 
 | Bulgu ID | Ciddiyet | Konum | Doğrulanmış Adli Denetim Gözlemi (`AUDIT-v2026.12.19-R3`) |
 | :--- | :---: | :--- | :--- |
@@ -257,7 +258,7 @@ Tüm 40 depo **`WORLD-OF-METARANG/ci-actions@v2`** üzerinde birleşerek **ci-ac
 | :--- | :--- | :--- |
 | **`audit-engine`** | `catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md` | 408 sinyalli otomatik denetim, hazırlık puanlaması ve canlı SVG rozetleri. |
 | **`code-graph`** | `snapshots/repos/.github.symbols.json` | AST sembol grafiği ve birleştirme öncesi etki yarıçapı doğrulaması. |
-| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | 40 depoluk kanonik topoloji metaverisi ve yapay zekâ ajan kılavuzları. |
+| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | 41 depoluk kanonik topoloji metaverisi ve yapay zekâ ajan kılavuzları. |
 | **`task-hub`** | `https://github.com/WORLD-OF-METARANG/task-hub` | Tek nokta görev girişi, XP Katkı Defteri ve Uluslararası Özgeçmiş, 3B Mimari Haritası. |
 | **`ci-actions`** | `https://github.com/WORLD-OF-METARANG/ci-actions` (`@v2`) | Merkezi ci-actions@v2 Dörtlü Zorunlu Kalite Kapısı motoru. |
 | **`ai-mcp-server`** | `https://mcp.metarang.com/mcp` | Yapay zekâ ajanları ve CLI için uzak Streamable HTTP MCP ağ geçidi. |
