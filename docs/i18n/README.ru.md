@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-20T20:34:06Z | 46ac1c5b5fbf -->
+<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -8,7 +8,7 @@
   <meta itemprop="inLanguage" content="ru-RU" />
 </div>
 
-![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![41-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Официальные языки (7/7):** [English](https://github.com/WORLD-OF-METARANG/.github/blob/main/profile/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ja.md)
 
@@ -18,7 +18,7 @@
 <!-- METARANG-ARCH-BANNER-START -->
 <div align="center">
 
-### Интерактивная 3D-карта нейронной архитектуры (40 репозиториев и 8 автоматических циклов)
+### Интерактивная 3D-карта нейронной архитектуры (41 репозиториев и 8 автоматических циклов)
 
 <a href="https://world-of-metarang.github.io/task-hub/architecture/">
   <img src="https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main/docs/architecture/preview.png" alt="WORLD-OF-METARANG Live 3D Neural Architecture Map" width="92%" />
@@ -45,7 +45,7 @@
 
 ---
 
-## 1. Архитектурная роль, 7 доменов (40 репозиториев) и 4D-таксономия управления
+## 1. Архитектурная роль, 7 доменов (41 репозиториев) и 4D-таксономия управления
 
 **Метавселенная Метаранг (`WORLD-OF-METARANG`)** — международная открытая 3D-метавселенная параллельного мира под управлением **Paradise Supply Chain Holding** (основан в 2009 году / 1388 SH; старт проекта в апреле 2021 года; первый рабочий запуск в ноябре 2022 года). Каждый слой гипермасштабной архитектуры — порталы Next.js/React, микросервисы на Go, **Единый вход «Туннель времени» (SSO)**, API на Laravel, миры Unity 6, смарт-контракты Solidity, ИИ/MCP-агенты и **Четыре обязательных шлюза ci-actions@v2** — разрабатывается полностью открыто в рамках **40 активных репозиториев**.
 
@@ -62,6 +62,7 @@
 | **5. Блокчейн, DeFi и DAO (7)** | `token-psc`, `token-psd`, `contracts-citizen-levels`, `contracts-sovereign-assets`, `defi-uniswap-liquidity`, `blockchain-abi`, `dao-governance` | Solidity 0.8.24, Foundry, OpenZeppelin v5, ERC-20/721/1155, Uniswap V3, Cloudflare Workers |
 | **6. ИИ, MCP и анализ кодовой базы (4)** | `ai-mcp-server`, `ai-npc-engine`, `code-graph`, `core-algorithms` | TypeScript MCP SDK 1.12, FastAPI, Django, LangChain, Ollama, LiveKit, PyTorch, Go AST Indexer |
 | **7. Безопасность, управление и DevSecOps (8)** | `.github`, `ci-actions`, `task-hub`, `audit-engine`, `repo-topology`, `executive-specs`, `security-http3-api`, `github-bale-router` | Движок 4 шлюзов `ci-actions@v2`, SAST/DAST/AI Red Team, HTTP/3 QUIC/mTLS, движок аудита (408 сигналов) |
+| `REPO-041` | [`WORLD-OF-METARANG/multiverse-foundation`](https://github.com/WORLD-OF-METARANG/multiverse-foundation) | `ai-mcp-graph` | Микрокомпилятор MFL (<1000 строк) и 4-уровневый IoT-синтезатор | `AGPL-3.0-only` |
 
 ### 1.2 4D-таксономия управления (`AUDIT-v2026.12.19-R3`)
 
@@ -83,7 +84,7 @@
 
 ## 2. Межрепозиторная архитектура управления организацией
 
-GitHub нативно наследует файлы здоровья сообщества из `WORLD-OF-METARANG/.github` во все 40 репозиториев организации. Настройка `blank_issues_enabled: false` в `.github/ISSUE_TEMPLATE/config.yml` направляет все предложения задач и функций через `contact_links` в единую точку входа **`WORLD-OF-METARANG/task-hub`**, оставляя в кодовых репозиториях только структурированные баг-репорты (`bug_report.yml`). В `code-graph` зафиксированы четыре ребра радиуса влияния: `.github → task-hub` (`redirects_all_feature_and_task_intake`), `.github → ci-actions` (`provisions_branch_protection_required_checks`), `.github → repo-topology` (`mirrors_org_team_and_repo_governance_metadata`) и `audit-engine → .github` (`audits_org_profile_and_community_health_files`).
+GitHub нативно наследует файлы здоровья сообщества из `WORLD-OF-METARANG/.github` во все 41 репозиториев организации. Настройка `blank_issues_enabled: false` в `.github/ISSUE_TEMPLATE/config.yml` направляет все предложения задач и функций через `contact_links` в единую точку входа **`WORLD-OF-METARANG/task-hub`**, оставляя в кодовых репозиториях только структурированные баг-репорты (`bug_report.yml`). В `code-graph` зафиксированы четыре ребра радиуса влияния: `.github → task-hub` (`redirects_all_feature_and_task_intake`), `.github → ci-actions` (`provisions_branch_protection_required_checks`), `.github → repo-topology` (`mirrors_org_team_and_repo_governance_metadata`) и `audit-engine → .github` (`audits_org_profile_and_community_health_files`).
 
 ```mermaid
 flowchart TB
@@ -95,7 +96,7 @@ flowchart TB
         TPL["templates/metarang-core.yml\n(Требуется P0-синхронизация -> ci-actions@v2)"]
     end
 
-    subgraph Ecosystem["40 репозиториев организации"]
+    subgraph Ecosystem["41 репозиториев организации"]
         HUB["task-hub\n(Единая точка приёма задач)"]
         CI["ci-actions@v2\n(4 обязательных шлюза)"]
         ALL["Все 40 репо WORLD-OF-METARANG\n(Наследуемые шаблоны и защита веток)"]
@@ -115,7 +116,7 @@ sequenceDiagram
     participant DotGH as WORLD-OF-METARANG/.github
     participant GHAPI as GitHub REST API (2022-11-28)
     participant Hub as WORLD-OF-METARANG/task-hub
-    participant Repos as 40 репозиториев организации
+    participant Repos as 41 репозиториев организации
 
     Admin->>DotGH: Создание Issue в не-хабовом репозитории
     DotGH-->>Admin: ISSUE_TEMPLATE/config.yml перенаправляет задачи в task-hub
@@ -231,7 +232,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 ## 7. Четыре обязательных шлюза ci-actions@v2 и активные замечания аудита
 
-Все 40 репозиториев сходятся на **`WORLD-OF-METARANG/ci-actions@v2`**, обеспечивая **Четыре обязательных шлюза ci-actions@v2**: (1) **`governance`** (Conventional Commits, `Citizen-ID`, `Task-UID`, `METARANG-HUB-META`, подпись DCO `git commit -s`), (2) **`auto-ci`** (линтеры, сборка, тесты, проверка JSON/YAML), (3) **`security-gate`** (блокирующие сканеры Gitleaks, Semgrep SAST, Trivy, фиксация 40-символьного Commit SHA сторонних Actions, переводы строк LF, полный запрет встроенных аннотаций обхода сканеров безопасности) и (4) **`ai-spec-gate`** (`gemini-spec-hard-gate` с очередностью `needs: [governance, security-gate]`).
+Все 41 репозиториев сходятся на **`WORLD-OF-METARANG/ci-actions@v2`**, обеспечивая **Четыре обязательных шлюза ci-actions@v2**: (1) **`governance`** (Conventional Commits, `Citizen-ID`, `Task-UID`, `METARANG-HUB-META`, подпись DCO `git commit -s`), (2) **`auto-ci`** (линтеры, сборка, тесты, проверка JSON/YAML), (3) **`security-gate`** (блокирующие сканеры Gitleaks, Semgrep SAST, Trivy, фиксация 40-символьного Commit SHA сторонних Actions, переводы строк LF, полный запрет встроенных аннотаций обхода сканеров безопасности) и (4) **`ai-spec-gate`** (`gemini-spec-hard-gate` с очередностью `needs: [governance, security-gate]`).
 
 | ID замечания | Критичность | Расположение | Наблюдение форензик-аудита (`AUDIT-v2026.12.19-R3`) |
 | :--- | :---: | :--- | :--- |
@@ -257,7 +258,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | :--- | :--- | :--- |
 | **`audit-engine`** | `catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md` | Автоматический аудит (408 сигналов), расчёт готовности и публикация SVG-бейджей. |
 | **`code-graph`** | `snapshots/repos/.github.symbols.json` | Индекс AST-символов и оценка радиуса влияния до слияния. |
-| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | Канонические метаданные 40 репозиториев и руководства ИИ-агентов. |
+| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | Канонические метаданные 41 репозиториев и руководства ИИ-агентов. |
 | **`task-hub`** | `https://github.com/WORLD-OF-METARANG/task-hub` | Единая точка задач, Реестр опыта XP и международного резюме и 3D-карта архитектуры. |
 | **`ci-actions`** | `https://github.com/WORLD-OF-METARANG/ci-actions` (`@v2`) | Централизованный движок Четырёх обязательных шлюзов ci-actions@v2. |
 | **`ai-mcp-server`** | `https://mcp.metarang.com/mcp` | Удалённый Streamable HTTP MCP-шлюз для ИИ-агентов и CLI. |
