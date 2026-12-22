@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
+<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -51,9 +51,9 @@
 
 Репозиторий **`WORLD-OF-METARANG/.github`** (`REPO-002` / операционный псевдоним `REPO-037`) выступает **конституционным ядром уровня `Tier-0-Constitutional`**. Он публикует главную страницу организации (`profile/README.md`), распространяет файлы здоровья сообщества по умолчанию (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{config,bug_report}.yml`), хранит иерархию команд RBAC (`governance/org-teams.json`: 6 родительских подразделений и 19 дочерних команд) и карту миграции 29 прежних репозиториев (`governance/repo-migration-map.json`), содержит шаблон вызывающего рабочего процесса (`templates/metarang-core.yml`) и поставляет 3 Python-скрипта администрирования (`302` строки кода) для GitHub REST API.
 
-### 1.1 Семь научно-инженерных доменов (все 40 активных репозиториев)
+### 1.1 Семь научно-инженерных доменов (все активные репозитории — 41 по `repo-registry.json`)
 
-| Домен | Активные репозитории (всего 40) | Основной стек и зона ответственности |
+| Домен | Активные репозитории (динамически 41) | Основной стек и зона ответственности |
 | :--- | :--- | :--- |
 | **1. UI/UX, пространственный дизайн и медиа (2)** | `ui-ux`, `metarang-media` | Figma Design System, Web/Mobile/VR UX, RTL/LTR, автоматизация медиа |
 | **2. Современный фронтенд (6)** | `web-nextjs`, `app-reactjs`, `sso-web`, `shop-3d-web`, `faqhub-web`, `map-web` | Next.js 15–16, React 19, Vite 7–8, TypeScript 5.9, TailwindCSS 4, Three.js, MapLibre GL, Playwright |
@@ -99,7 +99,7 @@ flowchart TB
     subgraph Ecosystem["41 репозиториев организации"]
         HUB["task-hub\n(Единая точка приёма задач)"]
         CI["ci-actions@v2\n(4 обязательных шлюза)"]
-        ALL["Все 40 репо WORLD-OF-METARANG\n(Наследуемые шаблоны и защита веток)"]
+        ALL["Все активные репо WORLD-OF-METARANG (41)\n(Наследуемые шаблоны и защита веток)"]
     end
 
     HEALTH -->|"автонаследование GitHub"| ALL
@@ -165,7 +165,7 @@ sequenceDiagram
 
 ### 4.2 Подтверждённые свойства контракта и CLI-схема
 
-Состояние контракта в `code-graph`: `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=40`, `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=false`, а также дрейф шаблона в `SEC-GH-01`.
+Состояние контракта в `code-graph`: `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`), `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=false`, а также дрейф шаблона в `SEC-GH-01`.
 
 ```python
 # scripts/configure_repo_standards.py — 5-этапный идемпотентный контракт стандартизации
@@ -239,7 +239,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | **`SEC-GH-01`** | **CRITICAL** | `templates/metarang-core.yml:20-45` | 4 переиспользуемых задания ссылаются на устаревшие изменяемые пути `@main` в `.github` вместо `ci-actions@v2`; `ai-spec-gate` не включает `security-gate` в `needs`; в строке 45 ошибочные одиночные скобки `${ secrets.GEMINI_API_KEY }`. |
 | **`SEC-GH-02`** | **HIGH** | `.github/workflows/` | У репозитория отсутствует собственный `.github/workflows/metarang-core.yml` в `origin/main` и `0` модульных тестов для `302` строк привилегированных Python-скриптов. |
 | **`SEC-GH-03`** | **HIGH** | `scripts/configure_repo_standards.py:32-36,59-127` | В `REQUIRED_CHECKS` отсутствует `security-gate / security-summary-gate`; защита ветки отключает `enforce_admins` и `require_code_owner_reviews`; изменяющие запросы не вызывают `raise_for_status()`. |
-| **`SEC-GH-04`** | **MEDIUM** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | Устаревшее число `35 Repositories` (обновлено до `40` здесь), ссылка в `SECURITY.md` на прежний `security-gate` и отсутствие зафиксированного `requirements.txt`. |
+| **`SEC-GH-04`** | **MEDIUM** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | Статическое число репозиториев заменено на динамическую ссылку `task-hub/schema/repo-registry.json` (41 активный репозиторий), ссылка в `SECURITY.md` на прежний `security-gate` и отсутствие зафиксированного `requirements.txt`. |
 
 **Технический долг и план устранения (`MR-AUDIT-REM-03`):** `PERF-GH-01` (повторный постраничный запрос команд при каждом вызове `ensure_team()`), `DEBT-GH-01` (11 новых репозиториев вне `repo-migration-map.json`) и `TEST-GH-01` (`0` тестов) распределены по задачам `MR-GH-01-FIX-CORE-TEMPLATE` (`P0`), `MR-GH-02-HARDEN-REPO-STD-SCRIPT` (`P0`), `MR-GH-03-SECURITY-MD-SYNC` (`P1`) и `MR-GH-04-PYTHON-TESTS` (`P1`) для повышения готовности с **`85%`** до **`96%+`**.
 

@@ -216,6 +216,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="Preview without mutating GitHub")
     parser.add_argument("--use-gh-cli", action="store_true", help="Use authenticated `gh api` transport")
     parser.add_argument("--sync-teams", action="store_true", help="Also sync owning_teams maintain RBAC")
+    parser.add_argument("--sync-rulesets", action="store_true", help="Idempotently inspect/upsert GitHub Repository Rulesets")
+    parser.add_argument("--governance-app-id", type=int, default=0, help="Optional Governance App Integration ID for ruleset bypass_actors")
     parser.add_argument("--repo", default="", help="Optional single repository slug filter")
     parser.add_argument("--registry", default=str(DEFAULT_REGISTRY_PATH), help="Path to repo-registry.json")
     parser.add_argument("--constitution", default=str(DEFAULT_CONSTITUTION_PATH), help="Path to governance-constitution.json")
@@ -245,6 +247,22 @@ def main(argv: list[str] | None = None) -> int:
         configure_one(r, apply=bool(args.apply), requester=requester, control_plane_repos=control_plane, sync_teams=bool(args.sync_teams))
         for r in repos
     ]
+    if args.sync_rulesets:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        from ruleset_standards import sync_repo_ruleset  # noqa: PLC0415
+
+        app_id = args.governance_app_id or int(os.getenv("GOVERNANCE_APP_ID", "0") or "0") or None
+        for res in results:
+            res["ruleset"] = sync_repo_ruleset(
+                requester=requester,
+                org=DEFAULT_ORG,
+                repo=res["repo"],
+                default_branch=res["default_branch"],
+                required_checks=res["main_checks"],
+                require_codeowners=res["require_code_owner_reviews"],
+                governance_app_id=app_id,
+                apply=bool(args.apply),
+            )
     print(json.dumps({"mode": "APPLY" if args.apply else "DRY-RUN", "count": len(results), "results": results}, indent=2))
     return 0
 

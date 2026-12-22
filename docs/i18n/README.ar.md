@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
+<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
 <div dir="rtl" lang="ar-SA" itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -164,7 +164,7 @@ sequenceDiagram
 
 ### ٤.٢ ملخص التحقق من العقود ومقتطف التهيئة القياسية
 
-خصائص العقد الموثقة في `code-graph`: `org_teams_parent_divisions=6`، `migration_map_repositories=29`، `active_org_repositories=40`، `profile_readme_path="profile/README.md"`، `self_ci_workflow_present=false`، مع تسجيل انحراف القالب ضمن `SEC-GH-01`.
+خصائص العقد الموثقة في `code-graph`: `org_teams_parent_divisions=6`، `migration_map_repositories=29`، `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`)، `profile_readme_path="profile/README.md"`، `self_ci_workflow_present=false`، مع تسجيل انحراف القالب ضمن `SEC-GH-01`.
 
 ```python
 # scripts/configure_repo_standards.py — عقد التهيئة القياسية من ٥ مراحل
@@ -238,7 +238,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | **`SEC-GH-01`** | **حرج (CRITICAL)** | `templates/metarang-core.yml:20-45` | تشير ٤ مهام قابلة لإعادة الاستخدام إلى مسارات `@main` قديمة داخل `.github` بدلاً من `ci-actions@v2`؛ كما يغفل `ai-spec-gate` إدراج `security-gate` في `needs`؛ ويحتوي السطر ٤٥ على صيغة خاطئة بأقواس مفردة `${ secrets.GEMINI_API_KEY }`. |
 | **`SEC-GH-02`** | **مرتفع (HIGH)** | `.github/workflows/` | يفتقر المستودع إلى ملف `.github/workflows/metarang-core.yml` خاص به على `origin/main` ويملك `0` اختبارات وحدة لـ `302` سطراً من نصوص الإدارة عالية الصلاحية. |
 | **`SEC-GH-03`** | **مرتفع (HIGH)** | `scripts/configure_repo_standards.py:32-36,59-127` | تغفل قائمة `REQUIRED_CHECKS` فحص `security-gate / security-summary-gate`؛ وتعطل حماية الفرع خياري `enforce_admins` و`require_code_owner_reviews`؛ ولا تتحقق استدعاءات التعديل من `raise_for_status()`. |
-| **`SEC-GH-04`** | **متوسط (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | الإشارة القديمة إلى `35 Repositories` (تم تحديثها إلى `40` هنا)، واستمرار إشارة `SECURITY.md` إلى `security-gate` القديم، وغياب ملف `requirements.txt` مثبّت الإصدارات. |
+| **`SEC-GH-04`** | **متوسط (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | تم توحيد عدد المستودعات ديناميكيًا وفق `task-hub/schema/repo-registry.json` (41 مستودعًا نشطًا)، واستمرار إشارة `SECURITY.md` إلى `security-gate` القديم، وغياب ملف `requirements.txt` مثبّت الإصدارات. |
 
 **الديون التقنية وخارطة المعالجة (`MR-AUDIT-REM-03`):** جُدولت الملاحظات `PERF-GH-01` (إعادة جلب صفحات الفرق في كل استدعاء لـ `ensure_team()`)، و`DEBT-GH-01` (غياب ١١ مستودعاً جديداً عن `repo-migration-map.json`)، و`TEST-GH-01` (غياب الاختبارات) ضمن المهام `MR-GH-01-FIX-CORE-TEMPLATE` (`P0`) و`MR-GH-02-HARDEN-REPO-STD-SCRIPT` (`P0`) و`MR-GH-03-SECURITY-MD-SYNC` (`P1`) و`MR-GH-04-PYTHON-TESTS` (`P1`) لرفع الجاهزية من **`85%`** إلى **`96%+`**.
 

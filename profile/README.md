@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
+<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -51,9 +51,9 @@
 
 **`WORLD-OF-METARANG/.github`** (`REPO-002` / operational alias `REPO-037`) is the **Tier-0 Constitutional Hub**. It publishes the organization landing profile (`profile/README.md`), distributes org-wide Community Health defaults (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{config,bug_report}.yml`), stores nested team RBAC (`governance/org-teams.json`: 6 parent divisions, 19 child teams) and legacy migration metadata (`governance/repo-migration-map.json`: 29 repos), hosts `templates/metarang-core.yml`, and ships 3 Python provisioning scripts (`302` LOC).
 
-### 1.1 Seven Scientific & Engineering Domains (40 Active Repositories)
+### 1.1 Seven Scientific & Engineering Domains (Dynamic Active Repositories — 41 via `repo-registry.json`)
 
-| Domain | Active Repositories (40) | Core Stack |
+| Domain | Active Repositories (Dynamic 41) | Core Stack |
 | :--- | :--- | :--- |
 | **1. UI/UX, Spatial Design & Media (2)** | `ui-ux`, `metarang-media` | Figma Design System, Web/Mobile/VR UX, RTL/LTR, Media Automation |
 | **2. Modern Frontend (6)** | `web-nextjs`, `app-reactjs`, `sso-web`, `shop-3d-web`, `faqhub-web`, `map-web` | Next.js 15–16, React 19, Vite 7–8, TypeScript 5.9, TailwindCSS 4, Three.js, MapLibre GL, Playwright |
@@ -84,7 +84,7 @@
 
 ## 2. Cross-Repository Organization Governance Architecture
 
-GitHub natively inherits `WORLD-OF-METARANG/.github` health files across all 40 repositories. Enforcing `blank_issues_enabled: false` in `.github/ISSUE_TEMPLATE/config.yml` routes all task and feature proposals into **`WORLD-OF-METARANG/task-hub`** via `contact_links`, restricting code repositories to structured bug reports (`bug_report.yml`). Four blast-radius edges govern cross-repo impact: `.github → task-hub` (`redirects_all_feature_and_task_intake`), `.github → ci-actions` (`provisions_branch_protection_required_checks`), `.github → repo-topology` (`mirrors_org_team_and_repo_governance_metadata`), and `audit-engine → .github` (`audits_org_profile_and_community_health_files`).
+GitHub natively inherits `WORLD-OF-METARANG/.github` health files across all active repositories (41 via `task-hub/schema/repo-registry.json`). Enforcing `blank_issues_enabled: false` in `.github/ISSUE_TEMPLATE/config.yml` routes all task and feature proposals into **`WORLD-OF-METARANG/task-hub`** via `contact_links`, restricting code repositories to structured bug reports (`bug_report.yml`). Four blast-radius edges govern cross-repo impact: `.github → task-hub` (`redirects_all_feature_and_task_intake`), `.github → ci-actions` (`provisions_branch_protection_required_checks`), `.github → repo-topology` (`mirrors_org_team_and_repo_governance_metadata`), and `audit-engine → .github` (`audits_org_profile_and_community_health_files`).
 
 ```mermaid
 flowchart TB
@@ -96,10 +96,10 @@ flowchart TB
         TPL["templates/metarang-core.yml\n(Needs P0 Sync -> ci-actions@v2)"]
     end
 
-    subgraph Ecosystem["40 Organization Repositories"]
+    subgraph Ecosystem["All Active Organization Repositories (41)"]
         HUB["task-hub\n(Single-Point Issue Intake)"]
         CI["ci-actions@v2\n(4 Zero-Override Hard Gates)"]
-        ALL["All 40 WORLD-OF-METARANG Repos\n(Inherited Templates & Branch Protection)"]
+        ALL["All Active WORLD-OF-METARANG Repos (41)\n(Inherited Templates & Branch Protection)"]
     end
 
     HEALTH -->|"auto-inherited by GitHub"| ALL
@@ -165,7 +165,7 @@ sequenceDiagram
 
 ### 4.2 Verified Contract Properties & Provisioning Contract
 
-Ground-truth contract state (`code-graph`): `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=40`, `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=false`, and `template_drift` flagged in `SEC-GH-01`.
+Ground-truth contract state (`code-graph`): `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`), `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=false`, and `template_drift` flagged in `SEC-GH-01`.
 
 ```python
 # scripts/configure_repo_standards.py — 5-stage idempotent provisioning contract
@@ -232,14 +232,14 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 ## 7. Zero-Override 4-Gate `ci-actions@v2` Governance & Active Forensic Audit Notes
 
-All 40 repositories converge onto **`WORLD-OF-METARANG/ci-actions@v2`**, enforcing four **Zero-Override CI Gates**: (1) **`governance`** (Conventional Commits, `Citizen-ID`, `Task-UID`, `METARANG-HUB-META`, `git commit -s` DCO), (2) **`auto-ci`** (stack lint/build/test/JSON checks), (3) **`security-gate`** (Gitleaks, Semgrep SAST, Trivy, 40-char Commit SHA pinning, LF line endings, zero inline SAST or secret-scanner bypass annotations), and (4) **`ai-spec-gate`** (`gemini-spec-hard-gate` queued via `needs: [governance, security-gate]`).
+All active repositories (41 via `task-hub/schema/repo-registry.json`) converge onto **`WORLD-OF-METARANG/ci-actions@v2`**, enforcing four **Zero-Override CI Gates**: (1) **`governance`** (Conventional Commits, `Citizen-ID`, `Task-UID`, `METARANG-HUB-META`, `git commit -s` DCO), (2) **`auto-ci`** (stack lint/build/test/JSON checks), (3) **`security-gate`** (Gitleaks, Semgrep SAST, Trivy, 40-char Commit SHA pinning, LF line endings, zero inline SAST or secret-scanner bypass annotations), and (4) **`ai-spec-gate`** (`gemini-spec-hard-gate` queued via `needs: [governance, security-gate]`).
 
 | Finding ID | Severity | Location | Forensic Audit Observation (`AUDIT-v2026.12.19-R3`) |
 | :--- | :---: | :--- | :--- |
 | **`SEC-GH-01`** | **CRITICAL** | `templates/metarang-core.yml:20-45` | 4 reusable jobs cite mutable deprecated `@main` paths under `.github` instead of `ci-actions@v2`; `ai-spec-gate` omits `security-gate` from `needs`; line 45 has broken single-brace `${ secrets.GEMINI_API_KEY }`. |
 | **`SEC-GH-02`** | **HIGH** | `.github/workflows/` | Missing self `.github/workflows/metarang-core.yml` caller on `origin/main` and `0` unit tests for `302` LOC of privileged org-admin Python scripts. |
 | **`SEC-GH-03`** | **HIGH** | `scripts/configure_repo_standards.py:32-36,59-127` | `REQUIRED_CHECKS` omits `security-gate / security-summary-gate`; protection disables `enforce_admins` and `require_code_owner_reviews`; mutating calls omit `raise_for_status()`. |
-| **`SEC-GH-04`** | **MEDIUM** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | Stale `35 Repositories` count (fixed to `40` here), `SECURITY.md` still cites legacy `security-gate`, and `scripts/*.py` lack pinned `requirements.txt`. |
+| **`SEC-GH-04`** | **MEDIUM** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | Resolved legacy static repository-count wording (aligned dynamically to `task-hub/schema/repo-registry.json`, 41 active repos), `SECURITY.md` still cites legacy `security-gate`, and `scripts/*.py` lack pinned `requirements.txt`. |
 
 **Debt & Remediation (`MR-AUDIT-REM-03`):** `PERF-GH-01` (`ensure_team()` re-fetches paginated org teams per call), `DEBT-GH-01` (11 newer repos missing from `repo-migration-map.json`), and `TEST-GH-01` (`0` tests) are scheduled across `MR-GH-01-FIX-CORE-TEMPLATE` (`P0`), `MR-GH-02-HARDEN-REPO-STD-SCRIPT` (`P0`), `MR-GH-03-SECURITY-MD-SYNC` (`P1`), and `MR-GH-04-PYTHON-TESTS` (`P1`) to raise readiness from **`85%`** to **`96%+`**.
 
@@ -258,7 +258,7 @@ Contributions follow an issue-first protocol anchored in **`WORLD-OF-METARANG/ta
 | :--- | :--- | :--- |
 | **`audit-engine`** | `catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md` | 408-signal auditing, readiness scoring & live SVG badges. |
 | **`code-graph`** | `snapshots/repos/.github.symbols.json` | AST symbol graph & pre-merge blast-radius verification. |
-| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | Canonical 40-repo metadata & AI agent guides. |
+| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | Canonical dynamic active-repo (41) metadata & AI agent guides. |
 | **`task-hub`** | `https://github.com/WORLD-OF-METARANG/task-hub` | Single-point issue intake, XP Equity Ledger & 3D Architecture Map. |
 | **`ci-actions`** | `https://github.com/WORLD-OF-METARANG/ci-actions` (`@v2`) | Centralized Zero-Override 4-gate DevSecOps engine. |
 | **`ai-mcp-server`** | `https://mcp.metarang.com/mcp` | Remote Streamable HTTP MCP gateway for AI/CLI inspection. |
