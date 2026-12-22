@@ -1,146 +1,253 @@
 #!/usr/bin/env python3
-"""
-Standardizes every transferred repository in WORLD-OF-METARANG (GitHub Free Public Org):
-  1. Creates immutable archival tag `archive/pre-migration-v0` (without touching existing Releases)
-  2. Renames `dev` branch to `staging` on Dokploy-connected repositories
-  3. Enforces Squash & Merge, Allow Auto-Merge, Delete Branch on Merge
-  4. Configures Branch Protection on `main` (1 required approving review + unified Hard Gate checks)
-  5. Assigns owning nested teams with appropriate RBAC permissions
+"""WORLD-OF-METARANG Dynamic Repository Standards & Branch Protection Rollout (ALG-DAO-07).
 
-Usage:
-  $env:GITHUB_TOKEN = "ghp_ADMIN_TOKEN"
-  python scripts/configure_repo_standards.py --dry-run
-  python scripts/configure_repo_standards.py --apply
+Reads active repositories dynamically from `task-hub/schema/repo-registry.json` and
+control-plane governance repos from `executive-specs/constitution/governance-constitution.json`.
+Zero hardcoded repository arrays or counts (AE-HC-02).
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os
+import pathlib
+import subprocess
 import sys
-import requests
+import urllib.error
+import urllib.request
+from typing import Any, Callable
+
+DEFAULT_ORG = "WORLD-OF-METARANG"
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+DEFAULT_REGISTRY_PATH = REPO_ROOT.parent / "task-hub" / "schema" / "repo-registry.json"
+DEFAULT_CONSTITUTION_PATH = REPO_ROOT.parent / "executive-specs" / "constitution" / "governance-constitution.json"
+RAW_REGISTRY_URL = "https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main/schema/repo-registry.json"
+RAW_CONSTITUTION_URL = (
+    "https://raw.githubusercontent.com/WORLD-OF-METARANG/executive-specs/main/constitution/governance-constitution.json"
+)
 
 TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-if not TOKEN:
-    print("[ERROR] Set GITHUB_TOKEN with repo + admin:org permissions.")
-    sys.exit(1)
-
-HEADERS = {
-    "Accept": "application/vnd.github+json",
-    "Authorization": f"Bearer {TOKEN}",
-    "X-GitHub-Api-Version": "2022-11-28",
-}
+HEADERS = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
 
 REQUIRED_CHECKS = [
     "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
     "auto-ci / ci-summary-gate",
+    "security-gate / security-summary-gate",
+    "arbitration-gate / governance-arbitration-quorum",
     "ai-spec-gate / gemini-spec-hard-gate",
 ]
+STAGING_REQUIRED_CHECKS = [
+    "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
+    "auto-ci / ci-summary-gate",
+    "arbitration-gate / governance-arbitration-quorum",
+]
+CI_ACTIONS_EXTRA_CHECK = "unit-tests"
 
 
-def configure_one(repo_cfg, apply=False):
-    org = repo_cfg["target_org"]
-    name = repo_cfg["new_name"]
-    base = f"https://api.github.com/repos/{org}/{name}"
+def load_json_source(local_path: pathlib.Path, fallback_url: str) -> dict[str, Any]:
+    if local_path.is_file():
+        return json.loads(local_path.read_text(encoding="utf-8"))
+    if not fallback_url.startswith("https://"):
+        raise ValueError(f"Refusing non-HTTPS URL: {fallback_url}")
+    req = urllib.request.Request(fallback_url, headers={"User-Agent": "metarang-standards-cli"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
-    r = requests.get(base, headers=HEADERS, timeout=30)
-    if r.status_code != 200:
-        print(f"[SKIP] {org}/{name} not found yet (HTTP {r.status_code})")
-        return
 
-    meta = r.json()
-    default_branch = meta.get("default_branch", "main")
-    print(f"\n=== {org}/{name} (default: {default_branch}) ===")
+def build_main_protection_payload(repo_cfg: dict[str, Any], require_codeowners: bool) -> dict[str, Any]:
+    contexts = list(REQUIRED_CHECKS)
+    if str(repo_cfg.get("ci_profile", "")).strip().lower() == "github-actions":
+        contexts.append(CI_ACTIONS_EXTRA_CHECK)
+    return {
+        "required_status_checks": {"strict": True, "contexts": contexts},
+        "enforce_admins": False,
+        "required_pull_request_reviews": {
+            "dismiss_stale_reviews": True,
+            "require_code_owner_reviews": bool(require_codeowners),
+            "required_approving_review_count": 1,
+        },
+        "restrictions": None,
+        "required_linear_history": True,
+        "allow_force_pushes": False,
+        "allow_deletions": False,
+    }
 
-    # 1. Archival tag on current HEAD of default branch (never alters Releases)
-    ref_r = requests.get(f"{base}/git/ref/heads/{default_branch}", headers=HEADERS, timeout=30)
-    if ref_r.status_code == 200:
-        sha = ref_r.json()["object"]["sha"]
-        print(f"  1) Archive tag {repo_cfg['archive_tag']} -> {sha[:10]}")
-        if apply:
-            requests.post(
-                f"{base}/git/refs",
-                headers=HEADERS,
-                json={"ref": f"refs/tags/{repo_cfg['archive_tag']}", "sha": sha},
-                timeout=30,
-            )
 
-    # 2. Rename `dev` -> `staging` if applicable
-    if repo_cfg.get("rename_dev_to_staging"):
-        dev_r = requests.get(f"{base}/branches/dev", headers=HEADERS, timeout=30)
-        stg_r = requests.get(f"{base}/branches/staging", headers=HEADERS, timeout=30)
-        if dev_r.status_code == 200 and stg_r.status_code == 404:
-            print("  2) Renaming branch `dev` -> `staging`")
-            if apply:
-                requests.post(f"{base}/branches/dev/rename", headers=HEADERS, json={"new_name": "staging"}, timeout=30)
-        elif stg_r.status_code == 200:
-            print("  2) Branch `staging` already exists")
-        else:
-            print("  2) No `dev` branch present; skipping rename")
+def build_staging_protection_payload() -> dict[str, Any]:
+    return {
+        "required_status_checks": {"strict": True, "contexts": list(STAGING_REQUIRED_CHECKS)},
+        "enforce_admins": False,
+        "required_pull_request_reviews": {
+            "dismiss_stale_reviews": True,
+            "require_code_owner_reviews": False,
+            "required_approving_review_count": 1,
+        },
+        "restrictions": None,
+        "required_linear_history": True,
+        "allow_force_pushes": False,
+        "allow_deletions": False,
+    }
 
-    # 3. Repository merge settings (Squash + Auto-Merge + Delete branch on merge)
-    print("  3) Enabling Squash Merge, Auto-Merge & Auto-Delete Head Branches")
+
+def make_http_requester(token: str) -> Callable[[str, str, dict[str, Any] | None], tuple[int, Any]]:
+    auth_headers = {**HEADERS, "Authorization": f"Bearer {token}", "User-Agent": "metarang-standards-cli"}
+
+    def _req(method: str, api_path: str, payload: dict[str, Any] | None = None) -> tuple[int, Any]:
+        url = f"https://api.github.com/{api_path.lstrip('/')}"
+        if not url.startswith("https://api.github.com/"):
+            raise ValueError(f"Unexpected GitHub API URL: {url}")
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        headers = {**auth_headers, **({"Content-Type": "application/json"} if data is not None else {})}
+        req = urllib.request.Request(url, data=data, headers=headers, method=method.upper())
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read().decode("utf-8")
+                return resp.status, (json.loads(raw) if raw.strip() else {})
+        except urllib.error.HTTPError as exc:
+            raw = exc.read().decode("utf-8", errors="replace")
+            try:
+                return exc.code, (json.loads(raw) if raw.strip() else {})
+            except json.JSONDecodeError:
+                return exc.code, {"message": raw}
+
+    return _req
+
+
+def make_gh_cli_requester() -> Callable[[str, str, dict[str, Any] | None], tuple[int, Any]]:
+    def _req(method: str, api_path: str, payload: dict[str, Any] | None = None) -> tuple[int, Any]:
+        cmd = ["gh", "api", "-X", method.upper(), "-i", api_path.lstrip("/")]
+        stdin_bytes = None
+        if payload is not None:
+            cmd.extend(["-H", "Content-Type: application/json", "--input", "-"])
+            stdin_bytes = json.dumps(payload).encode("utf-8")
+        proc = subprocess.run(cmd, input=stdin_bytes, capture_output=True, check=False)
+        out = proc.stdout.decode("utf-8", errors="replace")
+        head, _, body_text = out.partition("\r\n\r\n")
+        if not body_text and "\n\n" in out:
+            head, _, body_text = out.partition("\n\n")
+        status = 200 if proc.returncode == 0 else 500
+        for line in head.splitlines():
+            parts = line.split()
+            if line.startswith("HTTP/") and len(parts) >= 2 and parts[1].isdigit():
+                status = int(parts[1])
+        try:
+            return status, (json.loads(body_text) if body_text.strip() else {})
+        except json.JSONDecodeError:
+            return status, {"message": body_text.strip() or proc.stderr.decode("utf-8", errors="replace").strip()}
+
+    return _req
+
+
+def _assert_ok(status: int, body: Any, context: str) -> None:
+    if not (200 <= status < 300):
+        raise RuntimeError(f"GitHub API failure during {context}: HTTP {status} -> {body}")
+
+
+def _has_codeowners(requester: Callable, org: str, name: str) -> bool:
+    return any(requester("GET", f"repos/{org}/{name}/contents/{rel}", None)[0] == 200 for rel in (".github/CODEOWNERS", "CODEOWNERS"))
+
+
+def configure_one(
+    repo_cfg: dict[str, Any],
+    apply: bool = False,
+    requester: Callable[[str, str, dict[str, Any] | None], tuple[int, Any]] | None = None,
+    control_plane_repos: set[str] | None = None,
+    org: str = DEFAULT_ORG,
+    sync_teams: bool = False,
+) -> dict[str, Any]:
+    name = str(repo_cfg.get("name") or repo_cfg.get("new_name") or "").strip()
+    target_org = str(repo_cfg.get("target_org") or org).strip()
+    if not name:
+        raise ValueError("Repository entry missing `name`")
+    if requester is None:
+        token = os.getenv("GITHUB_TOKEN", "").strip()
+        if not token:
+            raise RuntimeError("Set GITHUB_TOKEN or pass --use-gh-cli")
+        requester = make_http_requester(token)
+
+    st, meta = requester("GET", f"repos/{target_org}/{name}", None)
+    _assert_ok(st, meta, f"GET repos/{target_org}/{name}")
+    default_branch = str(meta.get("default_branch") or "main")
+
+    is_gov_repo = name in (control_plane_repos or set())
+    prot_st, existing_prot = requester("GET", f"repos/{target_org}/{name}/branches/{default_branch}/protection", None)
+    existing_co = bool(prot_st == 200 and (existing_prot.get("required_pull_request_reviews") or {}).get("require_code_owner_reviews"))
+    has_co = _has_codeowners(requester, target_org, name)
+    if is_gov_repo and not has_co:
+        raise RuntimeError(f"Refusing to enable require_code_owner_reviews on {target_org}/{name}: CODEOWNERS missing")
+    require_codeowners = (is_gov_repo or existing_co) and has_co
+    main_payload = build_main_protection_payload(repo_cfg, require_codeowners=require_codeowners)
+
+    dokploy_stage = bool(repo_cfg.get("dokploy_stage_enabled"))
+    stage_branch = str(repo_cfg.get("stage_branch") or "staging").strip()
+    staging_payload = build_staging_protection_payload() if dokploy_stage else None
+
     if apply:
-        requests.patch(
-            base,
-            headers=HEADERS,
-            json={
-                "allow_squash_merge": True,
-                "allow_merge_commit": False,
-                "allow_rebase_merge": False,
-                "allow_auto_merge": True,
-                "delete_branch_on_merge": True,
-                "has_issues": True,
-            },
-            timeout=30,
-        )
+        _assert_ok(*requester("PATCH", f"repos/{target_org}/{name}", {
+            "allow_squash_merge": True,
+            "allow_merge_commit": False,
+            "allow_rebase_merge": False,
+            "allow_auto_merge": True,
+            "delete_branch_on_merge": True,
+            "has_issues": True,
+        }), f"PATCH repos/{target_org}/{name}")
+        _assert_ok(*requester("PUT", f"repos/{target_org}/{name}/branches/{default_branch}/protection", main_payload), f"PUT main protection on {target_org}/{name}")
+        if staging_payload is not None:
+            _assert_ok(*requester("PUT", f"repos/{target_org}/{name}/branches/{stage_branch}/protection", staging_payload), f"PUT {stage_branch} protection on {target_org}/{name}")
+        if sync_teams:
+            for team_slug in repo_cfg.get("owning_teams", []):
+                _assert_ok(*requester("PUT", f"orgs/{target_org}/teams/{team_slug}/repos/{target_org}/{name}", {"permission": "maintain"}), f"PUT team {team_slug} on {target_org}/{name}")
 
-    # 4. Branch Protection on `main` (1 Required Approving Review + Hard Gates)
-    print("  4) Locking branch protection on `main` (1 approval + required Hard Gate checks)")
-    if apply:
-        requests.put(
-            f"{base}/branches/{default_branch}/protection",
-            headers=HEADERS,
-            json={
-                "required_status_checks": {"strict": True, "contexts": REQUIRED_CHECKS},
-                "enforce_admins": False,
-                "required_pull_request_reviews": {
-                    "dismiss_stale_reviews": True,
-                    "require_code_owner_reviews": False,
-                    "required_approving_review_count": 1,
-                },
-                "restrictions": None,
-                "required_linear_history": True,
-                "allow_force_pushes": False,
-                "allow_deletions": False,
-            },
-            timeout=30,
-        )
-
-    # 5. Assign owning teams
-    for team_slug in repo_cfg.get("owning_teams", []):
-        print(f"  5) Assigning team `{team_slug}` (maintain)")
-        if apply:
-            requests.put(
-                f"https://api.github.com/orgs/{org}/teams/{team_slug}/repos/{org}/{name}",
-                headers=HEADERS,
-                json={"permission": "maintain"},
-                timeout=30,
-            )
+    return {
+        "repo": name,
+        "default_branch": default_branch,
+        "main_checks": main_payload["required_status_checks"]["contexts"],
+        "require_code_owner_reviews": require_codeowners,
+        "has_codeowners": has_co,
+        "dokploy_stage_enabled": dokploy_stage,
+        "stage_branch": stage_branch if dokploy_stage else None,
+        "applied": apply,
+    }
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--apply", action="store_true", help="Apply changes (omit for dry-run)")
-    parser.add_argument("--dry-run", action="store_true", help="Preview actions without mutating GitHub")
-    args = parser.parse_args()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Standardize WORLD-OF-METARANG repository protections")
+    parser.add_argument("--apply", action="store_true", help="Apply live branch protection changes")
+    parser.add_argument("--dry-run", action="store_true", help="Preview without mutating GitHub")
+    parser.add_argument("--use-gh-cli", action="store_true", help="Use authenticated `gh api` transport")
+    parser.add_argument("--sync-teams", action="store_true", help="Also sync owning_teams maintain RBAC")
+    parser.add_argument("--repo", default="", help="Optional single repository slug filter")
+    parser.add_argument("--registry", default=str(DEFAULT_REGISTRY_PATH), help="Path to repo-registry.json")
+    parser.add_argument("--constitution", default=str(DEFAULT_CONSTITUTION_PATH), help="Path to governance-constitution.json")
+    args = parser.parse_args(argv)
 
-    with open("governance/repo-migration-map.json", "r", encoding="utf-8") as f:
-        mig = json.load(f)
+    registry = load_json_source(pathlib.Path(args.registry), RAW_REGISTRY_URL)
+    constitution = load_json_source(pathlib.Path(args.constitution), RAW_CONSTITUTION_URL)
+    control_plane = set(constitution.get("control_plane_repos", []))
 
-    mode = "APPLY" if args.apply else "DRY-RUN"
-    print(f"Running WORLD-OF-METARANG Repository Standardizer in {mode} mode...")
-    for repo_cfg in mig["repositories"]:
-        configure_one(repo_cfg, apply=args.apply)
+    if args.use_gh_cli:
+        requester = make_gh_cli_requester()
+    else:
+        token = os.getenv("GITHUB_TOKEN", "").strip()
+        if not token:
+            print("[ERROR] Set GITHUB_TOKEN or pass --use-gh-cli.", file=sys.stderr)
+            return 1
+        requester = make_http_requester(token)
+
+    repos = list(registry.get("repositories", []))
+    if args.repo:
+        repos = [r for r in repos if str(r.get("name")) == args.repo]
+        if not repos:
+            print(f"[ERROR] Repository `{args.repo}` not found in registry.", file=sys.stderr)
+            return 1
+
+    results = [
+        configure_one(r, apply=bool(args.apply), requester=requester, control_plane_repos=control_plane, sync_teams=bool(args.sync_teams))
+        for r in repos
+    ]
+    print(json.dumps({"mode": "APPLY" if args.apply else "DRY-RUN", "count": len(results), "results": results}, indent=2))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
