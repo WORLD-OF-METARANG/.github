@@ -1,4 +1,5 @@
 import ast
+import importlib.util
 import pathlib
 import py_compile
 import re
@@ -14,6 +15,16 @@ SCRIPT_PATHS = [
     REPO_ROOT / "scripts" / "configure_repo_standards.py",
     REPO_ROOT / "scripts" / "verify_releases_after_transfer.py",
 ]
+
+
+def _load_configure_module():
+    spec = importlib.util.spec_from_file_location(
+        "configure_repo_standards", REPO_ROOT / "scripts" / "configure_repo_standards.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    return mod
 
 
 class TestOrgGithubWorkflowsAndScripts(unittest.TestCase):
@@ -32,6 +43,8 @@ class TestOrgGithubWorkflowsAndScripts(unittest.TestCase):
                 f"Malformed single-brace secret expression in {path}",
             )
             self.assertNotIn("secrets: inherit", text)
+            self.assertIn("concurrency:", text)
+            self.assertIn("v2.5.0", text)
 
             # Mandatory ci-actions@v2 callers + sequential AI queueing
             for reusable in (
@@ -53,6 +66,13 @@ class TestOrgGithubWorkflowsAndScripts(unittest.TestCase):
             self.assertIn("needs: [governance, security-gate]", text)
             self.assertEqual(text.count("${{ secrets.GEMINI_API_KEY }}"), 2)
 
+        # Template and active caller must stay byte-for-byte synchronized
+        self.assertEqual(
+            WORKFLOW_PATHS[0].read_bytes(),
+            WORKFLOW_PATHS[1].read_bytes(),
+            "templates/metarang-core.yml must match .github/workflows/metarang-core.yml v2.5.0",
+        )
+
     def test_org_admin_python_scripts_compile_and_export_expected_symbols(self):
         expected_funcs = {
             "bootstrap_org_teams.py": {"ensure_team", "main"},
@@ -61,13 +81,100 @@ class TestOrgGithubWorkflowsAndScripts(unittest.TestCase):
         }
         for script in SCRIPT_PATHS:
             self.assertTrue(script.is_file(), f"Missing script: {script}")
+            raw = script.read_bytes()
+            self.assertNotIn(b"\r\n", raw, f"CRLF line ending detected in {script}")
+            text = raw.decode("utf-8")
+            self.assertNotIn("nosec", text)
+            self.assertNotIn("nosemgrep", text)
             py_compile.compile(str(script), doraise=True)
-            tree = ast.parse(script.read_text(encoding="utf-8"), filename=str(script))
+            tree = ast.parse(text, filename=str(script))
             defined_funcs = {
                 node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)
             }
             for fn in expected_funcs[script.name]:
                 self.assertIn(fn, defined_funcs, f"Expected function {fn} in {script.name}")
+
+    def test_configure_repo_standards_enforces_five_gates_staging_and_codeowners_guard(self):
+        mod = _load_configure_module()
+        self.assertEqual(len(mod.REQUIRED_CHECKS), 5)
+        self.assertIn("security-gate / security-summary-gate", mod.REQUIRED_CHECKS)
+        self.assertIn("arbitration-gate / governance-arbitration-quorum", mod.REQUIRED_CHECKS)
+        self.assertEqual(
+            mod.STAGING_REQUIRED_CHECKS,
+            [
+                "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
+                "auto-ci / ci-summary-gate",
+                "arbitration-gate / governance-arbitration-quorum",
+            ],
+        )
+
+        # Verify ci-actions profile adds unit-tests
+        ci_payload = mod.build_main_protection_payload(
+            {"name": "ci-actions", "ci_profile": "github-actions"}, require_codeowners=True
+        )
+        self.assertIn("unit-tests", ci_payload["required_status_checks"]["contexts"])
+        self.assertTrue(ci_payload["required_pull_request_reviews"]["require_code_owner_reviews"])
+        self.assertFalse(ci_payload["allow_force_pushes"])
+        self.assertFalse(ci_payload["allow_deletions"])
+
+        # Verify Dokploy repo gets both main and staging protection applied
+        calls = []
+
+        def fake_req(method, api_path, payload):
+            calls.append((method, api_path, payload))
+            if method == "GET" and api_path == "repos/WORLD-OF-METARANG/sso-core":
+                return 200, {"default_branch": "main"}
+            if method == "GET" and api_path.endswith("/protection"):
+                return 404, {"message": "Branch not protected"}
+            if method == "GET" and api_path.endswith("CODEOWNERS"):
+                return 200, {"name": "CODEOWNERS"}
+            return 200, {"ok": True}
+
+        res = mod.configure_one(
+            {"name": "sso-core", "dokploy_stage_enabled": True, "stage_branch": "staging"},
+            apply=True,
+            requester=fake_req,
+            control_plane_repos={"task-hub"},
+        )
+        self.assertTrue(res["applied"])
+        self.assertTrue(res["dokploy_stage_enabled"])
+        put_paths = [p for m, p, _ in calls if m == "PUT"]
+        self.assertIn("repos/WORLD-OF-METARANG/sso-core/branches/main/protection", put_paths)
+        self.assertIn("repos/WORLD-OF-METARANG/sso-core/branches/staging/protection", put_paths)
+
+        # Governance repo missing CODEOWNERS MUST raise instead of deadlocking
+        def fake_missing_co(method, api_path, payload):
+            if method == "GET" and api_path == "repos/WORLD-OF-METARANG/audit-engine":
+                return 200, {"default_branch": "main"}
+            return 404, {"message": "Not Found"}
+
+        with self.assertRaises(RuntimeError):
+            mod.configure_one(
+                {"name": "audit-engine"},
+                apply=True,
+                requester=fake_missing_co,
+                control_plane_repos={"audit-engine"},
+            )
+
+        # Mutating API failure MUST raise (no silent swallow)
+        def fake_put_500(method, api_path, payload):
+            if method == "GET" and api_path == "repos/WORLD-OF-METARANG/task-hub":
+                return 200, {"default_branch": "main"}
+            if method == "GET" and api_path.endswith("CODEOWNERS"):
+                return 200, {"name": "CODEOWNERS"}
+            if method == "GET":
+                return 404, {}
+            if method == "PUT":
+                return 422, {"message": "Validation Failed"}
+            return 200, {}
+
+        with self.assertRaises(RuntimeError):
+            mod.configure_one(
+                {"name": "task-hub"},
+                apply=True,
+                requester=fake_put_500,
+                control_plane_repos={"task-hub"},
+            )
 
 
 if __name__ == "__main__":
