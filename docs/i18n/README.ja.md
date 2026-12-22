@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
+<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -18,7 +18,7 @@
 <!-- METARANG-ARCH-BANNER-START -->
 <div align="center">
 
-### ライブ 3D ニューラルアーキテクチャマップ（40 リポジトリ・8 自動サイクル）
+### ライブ 3D ニューラルアーキテクチャマップ（全アクティブリポジトリ（41）・8 自動サイクル）
 
 <a href="https://world-of-metarang.github.io/task-hub/architecture/">
   <img src="https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main/docs/architecture/preview.png" alt="WORLD-OF-METARANG Live 3D Neural Architecture Map" width="92%" />
@@ -45,15 +45,15 @@
 
 ---
 
-## 1. アーキテクチャ役割、40 リポジトリの 7 科学・工学領域と 4D ガバナンス分類
+## 1. アーキテクチャ役割、全アクティブリポジトリ（41）の 7 科学・工学領域と 4D ガバナンス分類
 
 **Metarang オープンソースメタバース（`WORLD-OF-METARANG`）** は、**Paradise Supply Chain Holding**（2009 年 / イラン暦 1388 年設立、2021 年 4 月プロジェクト始動、2022 年 11 月初回実運用開始）の下で運営される国際オープンソース 3D パラレルワールドエコシステムです。Next.js/React ポータル、Go マイクロサービス、**タイムトンネル統合認証 (Time-Tunnel SSO)**、Laravel API、Unity 6 空間ワールド、Solidity スマートコントラクト、AI/MCP エージェント、および **ci-actions@v2 4段階ゼロオーバーライド品質ゲート** に至る全レイヤーを、**40 のアクティブリポジトリ**で透明に開発しています。
 
 **`WORLD-OF-METARANG/.github`**（`REPO-002` / 運用エイリアス `REPO-037`）は **Tier-0 憲章ハブ（`Tier-0-Constitutional`）** として機能します。組織の公開ランディングページ（`profile/README.md`）を発行し、組織既定のコミュニティヘルスファイル（`CODE_OF_CONDUCT.md`、`CONTRIBUTING.md`、`SECURITY.md`、`PULL_REQUEST_TEMPLATE.md`、`.github/ISSUE_TEMPLATE/{config,bug_report}.yml`）を全リポジトリへ継承させ、6 親部門・19 子チームの RBAC 定義（`governance/org-teams.json`）と 29 旧リポジトリ移行マップ（`governance/repo-migration-map.json`）、ワークフロー呼び出しテンプレート（`templates/metarang-core.yml`）、および GitHub REST API 向け Python 管理スクリプト 3 本（`302` LOC）を提供します。
 
-### 1.1 7 つの科学・工学ドメイン（全 40 アクティブリポジトリ）
+### 1.1 7 つの科学・工学ドメイン（全アクティブリポジトリ（41））
 
-| 科学・工学ドメイン | アクティブリポジトリ（計 40） | 主要技術スタックおよび責務 |
+| 科学・工学ドメイン | アクティブリポジトリ（動的 41） | 主要技術スタックおよび責務 |
 | :--- | :--- | :--- |
 | **1. UI/UX・空間デザイン・メディア（2）** | `ui-ux`, `metarang-media` | Figma デザインシステム、Web/モバイル/VR 空間 UX、RTL/LTR、自動メディア基盤 |
 | **2. モダンフロントエンド（6）** | `web-nextjs`, `app-reactjs`, `sso-web`, `shop-3d-web`, `faqhub-web`, `map-web` | Next.js 15–16、React 19、Vite 7–8、TypeScript 5.9、TailwindCSS 4、Three.js、MapLibre GL、Playwright |
@@ -84,7 +84,7 @@
 
 ## 2. リポジトリ横断ガバナンスアーキテクチャと実行シーケンス
 
-GitHub は `WORLD-OF-METARANG/.github` のコミュニティヘルスファイルを全 40 リポジトリにネイティブ継承します。`.github/ISSUE_TEMPLATE/config.yml` で `blank_issues_enabled: false` を強制することで、新規タスクや機能提案は `contact_links` 経由で単一受付窓口 **`WORLD-OF-METARANG/task-hub`** へ確実にルーティングされ、各コードリポジトリは構造化バグ報告（`bug_report.yml`）のみを受け付けます。`code-graph` には 4 本の影響範囲エッジが登録されています：`.github → task-hub`（`redirects_all_feature_and_task_intake`）、`.github → ci-actions`（`provisions_branch_protection_required_checks`）、`.github → repo-topology`（`mirrors_org_team_and_repo_governance_metadata`）、`audit-engine → .github`（`audits_org_profile_and_community_health_files`）。
+GitHub は `WORLD-OF-METARANG/.github` のコミュニティヘルスファイルを全アクティブリポジトリ（`task-hub/schema/repo-registry.json` 管理の 41 リポジトリ）にネイティブ継承します。`.github/ISSUE_TEMPLATE/config.yml` で `blank_issues_enabled: false` を強制することで、新規タスクや機能提案は `contact_links` 経由で単一受付窓口 **`WORLD-OF-METARANG/task-hub`** へ確実にルーティングされ、各コードリポジトリは構造化バグ報告（`bug_report.yml`）のみを受け付けます。`code-graph` には 4 本の影響範囲エッジが登録されています：`.github → task-hub`（`redirects_all_feature_and_task_intake`）、`.github → ci-actions`（`provisions_branch_protection_required_checks`）、`.github → repo-topology`（`mirrors_org_team_and_repo_governance_metadata`）、`audit-engine → .github`（`audits_org_profile_and_community_health_files`）。
 
 ```mermaid
 flowchart TB
@@ -96,10 +96,10 @@ flowchart TB
         TPL["templates/metarang-core.yml\n(ci-actions@v2 へ P0 同期要)"]
     end
 
-    subgraph Ecosystem["40 組織リポジトリ"]
+    subgraph Ecosystem["全アクティブ組織リポジトリ（41）"]
         HUB["task-hub\n(単一タスク受付ハブ)"]
         CI["ci-actions@v2\n(4段階ゼロオーバーライド品質ゲート)"]
-        ALL["全 40 WORLD-OF-METARANG リポジトリ\n(継承テンプレート・ブランチ保護)"]
+        ALL["全 WORLD-OF-METARANG アクティブリポジトリ（41）\n(継承テンプレート・ブランチ保護)"]
     end
 
     HEALTH -->|"GitHub 自動継承"| ALL
@@ -165,7 +165,7 @@ sequenceDiagram
 
 ### 4.2 検証済み契約プロパティと標準化 CLI スニペット
 
-`code-graph` 検証結果：`org_teams_parent_divisions=6`、`migration_map_repositories=29`、`active_org_repositories=40`、`profile_readme_path="profile/README.md"`、`self_ci_workflow_present=false`、および `SEC-GH-01` のテンプレート乖離。
+`code-graph` 検証結果：`org_teams_parent_divisions=6`、`migration_map_repositories=29`、`active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`)、`profile_readme_path="profile/README.md"`、`self_ci_workflow_present=false`、および `SEC-GH-01` のテンプレート乖離。
 
 ```python
 # scripts/configure_repo_standards.py — 5 段階の冪等標準化コントラクト
@@ -232,14 +232,14 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 ## 7. ci-actions@v2 4段階ゼロオーバーライド品質ゲートと監査指摘事項
 
-全 40 リポジトリは **`WORLD-OF-METARANG/ci-actions@v2`** に統合され、**ci-actions@v2 4段階ゼロオーバーライド品質ゲート**を適用します：（1）**`governance`**（Conventional Commits、`Citizen-ID`、`Task-UID`、`METARANG-HUB-META`、`git commit -s` DCO 署名）、（2）**`auto-ci`**（各スタックの Lint・ビルド・テスト・JSON/YAML 検証）、（3）**`security-gate`**（Gitleaks・Semgrep SAST・Trivy によるブロッキングスキャン、サードパーティ Action の 40 桁 Commit SHA 固定、LF 改行コード、インラインのスキャナー迂回注釈の完全禁止）、（4）**`ai-spec-gate`**（`needs: [governance, security-gate]` で順次キュー実行される `gemini-spec-hard-gate`）。
+全アクティブリポジトリ（`task-hub/schema/repo-registry.json` 管理の 41 リポジトリ）は **`WORLD-OF-METARANG/ci-actions@v2`** に統合され、**ci-actions@v2 4段階ゼロオーバーライド品質ゲート**を適用します：（1）**`governance`**（Conventional Commits、`Citizen-ID`、`Task-UID`、`METARANG-HUB-META`、`git commit -s` DCO 署名）、（2）**`auto-ci`**（各スタックの Lint・ビルド・テスト・JSON/YAML 検証）、（3）**`security-gate`**（Gitleaks・Semgrep SAST・Trivy によるブロッキングスキャン、サードパーティ Action の 40 桁 Commit SHA 固定、LF 改行コード、インラインのスキャナー迂回注釈の完全禁止）、（4）**`ai-spec-gate`**（`needs: [governance, security-gate]` で順次キュー実行される `gemini-spec-hard-gate`）。
 
 | 指摘 ID | 重大度 | 対象箇所 | 検証済み監査所見（`AUDIT-v2026.12.19-R3`） |
 | :--- | :---: | :--- | :--- |
 | **`SEC-GH-01`** | **致命的 (CRITICAL)** | `templates/metarang-core.yml:20-45` | 再利用ジョブ 4 件が `ci-actions@v2` ではなく `.github` 配下の廃止済み可変 `@main` パスを参照。`ai-spec-gate` の `needs` に `security-gate` が欠落し、45 行目に単一中括弧の構文ミス `${ secrets.GEMINI_API_KEY }` がある。 |
 | **`SEC-GH-02`** | **高 (HIGH)** | `.github/workflows/` | `origin/main` 上に自身用の `.github/workflows/metarang-core.yml` が存在せず、高権限 Python 管理スクリプト `302` LOC に対する単体テストが `0` 件。 |
 | **`SEC-GH-03`** | **高 (HIGH)** | `scripts/configure_repo_standards.py:32-36,59-127` | `REQUIRED_CHECKS` に `security-gate / security-summary-gate` が欠落。ブランチ保護で `enforce_admins` と `require_code_owner_reviews` が無効化され、変更系 API 呼び出しで `raise_for_status()` が未実施。 |
-| **`SEC-GH-04`** | **中 (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | 旧 `35 Repositories` 表記（本プロフィールで `40` へ修正済み）、`SECURITY.md` の旧 `security-gate` 参照、およびバージョン固定済み `requirements.txt` の欠如。 |
+| **`SEC-GH-04`** | **中 (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | 固定リポジトリ数表記を `task-hub/schema/repo-registry.json` 動的参照（41 アクティブリポジトリ）へ統一済み、`SECURITY.md` の旧 `security-gate` 参照、およびバージョン固定済み `requirements.txt` の欠如。 |
 
 **技術的負債と是正ロードマップ（`MR-AUDIT-REM-03`）：** `PERF-GH-01`（`ensure_team()` が呼び出し毎にページ分割チーム一覧を再取得）、`DEBT-GH-01`（`repo-migration-map.json` 外の 11 新規リポジトリ）、`TEST-GH-01`（テスト 0 件）は、`MR-GH-01-FIX-CORE-TEMPLATE`（`P0`）、`MR-GH-02-HARDEN-REPO-STD-SCRIPT`（`P0`）、`MR-GH-03-SECURITY-MD-SYNC`（`P1`）、`MR-GH-04-PYTHON-TESTS`（`P1`）として計画され、監査準備度を **`85%`** から **`96%+`** へ引き上げます。
 
@@ -258,7 +258,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | :--- | :--- | :--- |
 | **`audit-engine`** | `catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md` | 408 シグナル自動監査、準備度評価、ライブ SVG バッジ配信。 |
 | **`code-graph`** | `snapshots/repos/.github.symbols.json` | AST シンボルインデックスとマージ前影響範囲検証。 |
-| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | 全 40 リポジトリの正規トポロジー情報と AI エージェント指針。 |
+| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | 全アクティブリポジトリ（41）の正規トポロジー情報と AI エージェント指針。 |
 | **`task-hub`** | `https://github.com/WORLD-OF-METARANG/task-hub` | 単一タスク受付、XP貢献台帳および国際エンジニア実績、3D アーキテクチャマップ。 |
 | **`ci-actions`** | `https://github.com/WORLD-OF-METARANG/ci-actions`（`@v2`） | 集中型 ci-actions@v2 4段階ゼロオーバーライド品質ゲート基盤。 |
 | **`ai-mcp-server`** | `https://mcp.metarang.com/mcp` | AI エージェントおよび CLI 向けリモート Streamable HTTP MCP ゲートウェイ。 |

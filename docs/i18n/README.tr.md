@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
+<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -18,7 +18,7 @@
 <!-- METARANG-ARCH-BANNER-START -->
 <div align="center">
 
-### Canlı 3B Nöral Mimari Haritası (40 Depo ve 8 Otomatik Döngü)
+### Canlı 3B Nöral Mimari Haritası (Tüm Aktif Depolar (41) ve 8 Otomatik Döngü)
 
 <a href="https://world-of-metarang.github.io/task-hub/architecture/">
   <img src="https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main/docs/architecture/preview.png" alt="WORLD-OF-METARANG Live 3D Neural Architecture Map" width="92%" />
@@ -45,15 +45,15 @@
 
 ---
 
-## 1. Mimari Rol, 40 Depoluk 7 Mühendislik Alanı ve 4B Yönetişim Taksonomisi
+## 1. Mimari Rol, Tüm Aktif Depolar (41) için 7 Mühendislik Alanı ve 4B Yönetişim Taksonomisi
 
 **Metarang Açık Kaynak Metaverse (`WORLD-OF-METARANG`)**, **Paradise Supply Chain Holding** (kuruluş 2009 / 1388 SH; proje başlangıcı Nisan 2021; ilk canlı sürüm Kasım 2022) bünyesinde yürütülen uluslararası açık kaynaklı bir 3B paralel dünya metaverse ekosistemidir. Next.js/React portalları, Go mikroservisleri, **Zaman Tüneli Tekli Oturum Açma (SSO)**, Laravel API'leri, Unity 6 dünyaları, Solidity akıllı sözleşmeleri, AI/MCP ajanları ve **ci-actions@v2 Dörtlü Zorunlu Kalite Kapısı** dâhil tüm katmanlar **40 aktif depo** boyunca şeffaf biçimde geliştirilmektedir.
 
 **`WORLD-OF-METARANG/.github`** (`REPO-002` / operasyonel takma ad `REPO-037`), organizasyonun **Tier-0 Anayasal Merkezi (`Tier-0-Constitutional`)** olarak görev yapar. Organizasyon profilini (`profile/README.md`) yayımlar, organizasyon geneli Topluluk Sağlığı varsayılanlarını (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{config,bug_report}.yml`) dağıtır, iç içe takım RBAC hiyerarşisini (`governance/org-teams.json`: 6 ana bölüm, 19 alt takım) ve 29 eski deponun geçiş haritasını (`governance/repo-migration-map.json`) barındırır, `templates/metarang-core.yml` şablonunu tutar ve GitHub REST API için 3 Python yönetim betiği (`302` LOC) sağlar.
 
-### 1.1 Yedi Bilim ve Mühendislik Alanı (Tüm 40 Aktif Depo)
+### 1.1 Yedi Bilim ve Mühendislik Alanı (Tüm Aktif Depolar (41))
 
-| Bilim ve Mühendislik Alanı | Aktif Depolar (Toplam 40) | Temel Teknoloji Yığını ve Kapsam |
+| Bilim ve Mühendislik Alanı | Aktif Depolar (Dinamik 41) | Temel Teknoloji Yığını ve Kapsam |
 | :--- | :--- | :--- |
 | **1. UI/UX, Mekânsal Tasarım ve Medya (2)** | `ui-ux`, `metarang-media` | Figma Tasarım Sistemi, Web/Mobil/VR UX, RTL/LTR, Otomatik Medya İstihbaratı |
 | **2. Modern Önyüz (6)** | `web-nextjs`, `app-reactjs`, `sso-web`, `shop-3d-web`, `faqhub-web`, `map-web` | Next.js 15–16, React 19, Vite 7–8, TypeScript 5.9, TailwindCSS 4, Three.js, MapLibre GL, Playwright |
@@ -96,10 +96,10 @@ flowchart TB
         TPL["templates/metarang-core.yml\n(ci-actions@v2 için P0 Eşitleme Gerekli)"]
     end
 
-    subgraph Ecosystem["40 Organizasyon Deposu"]
+    subgraph Ecosystem["Tüm Aktif Organizasyon Depoları (41)"]
         HUB["task-hub\n(Tek Nokta Görev Girişi)"]
         CI["ci-actions@v2\n(Dörtlü Zorunlu Kalite Kapısı)"]
-        ALL["Tüm 40 WORLD-OF-METARANG Deposu\n(Miras Şablonlar ve Dal Koruması)"]
+        ALL["Tüm Aktif WORLD-OF-METARANG Depoları (41)\n(Miras Şablonlar ve Dal Koruması)"]
     end
 
     HEALTH -->|"GitHub otomatik mirası"| ALL
@@ -165,7 +165,7 @@ sequenceDiagram
 
 ### 4.2 Doğrulanmış Sözleşme Özellikleri ve CLI Şablonu
 
-`code-graph` doğrulaması: `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=40`, `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=false` ve `SEC-GH-01` şablon sapması.
+`code-graph` doğrulaması: `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`), `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=false` ve `SEC-GH-01` şablon sapması.
 
 ```python
 # scripts/configure_repo_standards.py — 5 aşamalı idempotent standartlaştırma sözleşmesi
@@ -239,7 +239,7 @@ Tüm 41 depo **`WORLD-OF-METARANG/ci-actions@v2`** üzerinde birleşerek **ci-ac
 | **`SEC-GH-01`** | **KRİTİK (CRITICAL)** | `templates/metarang-core.yml:20-45` | 4 yeniden kullanılabilir iş, `ci-actions@v2` yerine `.github` altındaki eski `@main` yollarına işaret eder; `ai-spec-gate`, `needs` listesinde `security-gate` öğesini atlar; 45. satırda bozuk tek süslü parantez `${ secrets.GEMINI_API_KEY }` bulunur. |
 | **`SEC-GH-02`** | **YÜKSEK (HIGH)** | `.github/workflows/` | Depo `origin/main` üzerinde kendi `.github/workflows/metarang-core.yml` çağırıcısından yoksundur ve `302` satırlık yetkili Python yönetim betikleri için `0` birim teste sahiptir. |
 | **`SEC-GH-03`** | **YÜKSEK (HIGH)** | `scripts/configure_repo_standards.py:32-36,59-127` | `REQUIRED_CHECKS`, `security-gate / security-summary-gate` kontrolünü atlar; dal koruması `enforce_admins` ve `require_code_owner_reviews` ayarlarını devre dışı bırakır; yazma istekleri `raise_for_status()` çağırmaz. |
-| **`SEC-GH-04`** | **ORTA (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | Eski `35 Repositories` sayısı (burada `40` olarak güncellendi), `SECURITY.md` içinde eski `security-gate` referansı ve betikler için sabitlenmiş `requirements.txt` eksikliği. |
+| **`SEC-GH-04`** | **ORTA (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | Statik depo sayısı `task-hub/schema/repo-registry.json` dinamik kaydına (41 aktif depo) hizalandı, `SECURITY.md` içinde eski `security-gate` referansı ve betikler için sabitlenmiş `requirements.txt` eksikliği. |
 
 **Teknik Borç ve Düzeltme Yol Haritası (`MR-AUDIT-REM-03`):** `PERF-GH-01` (`ensure_team()` her çağrıda sayfalanmış organizasyon takımlarını yeniden çeker), `DEBT-GH-01` (`repo-migration-map.json` dışında kalan 11 yeni depo) ve `TEST-GH-01` (`0` test) sorunları; hazırlık puanını **`85%`** düzeyinden **`96%+`** düzeyine çıkarmak üzere `MR-GH-01-FIX-CORE-TEMPLATE` (`P0`), `MR-GH-02-HARDEN-REPO-STD-SCRIPT` (`P0`), `MR-GH-03-SECURITY-MD-SYNC` (`P1`) ve `MR-GH-04-PYTHON-TESTS` (`P1`) görevlerine atanmıştır.
 

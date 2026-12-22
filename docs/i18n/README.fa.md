@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
+<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
 <div dir="rtl" lang="fa-IR" itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -164,7 +164,7 @@ sequenceDiagram
 
 ### ۴.۲ خلاصه قرارداد تأییدشده و قطعه کد استانداردسازی
 
-وضعیت قرارداد تأییدشده در `code-graph`: مقادیر `org_teams_parent_divisions=6`، `migration_map_repositories=29`، `active_org_repositories=40`، `profile_readme_path="profile/README.md"`، `self_ci_workflow_present=false` و انحراف الگوی `templates/metarang-core.yml` ثبت‌شده در `SEC-GH-01`.
+وضعیت قرارداد تأییدشده در `code-graph`: مقادیر `org_teams_parent_divisions=6`، `migration_map_repositories=29`، `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`)، `profile_readme_path="profile/README.md"`، `self_ci_workflow_present=false` و انحراف الگوی `templates/metarang-core.yml` ثبت‌شده در `SEC-GH-01`.
 
 ```python
 # scripts/configure_repo_standards.py — قرارداد ۵ مرحله‌ای استانداردسازی مخازن
@@ -238,7 +238,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | **`SEC-GH-01`** | **بحرانی (CRITICAL)** | `templates/metarang-core.yml:20-45` | ۴ کار قابل استفاده مجدد به مسیر منسوخ و تغییرپذیر `@main` درون `.github` به جای `ci-actions@v2` اشاره دارند؛ `ai-spec-gate` فاقد `security-gate` در `needs` است؛ خط ۴۵ دارای نحو معیوب تک‌آکولاد `${ secrets.GEMINI_API_KEY }` است. |
 | **`SEC-GH-02`** | **بالا (HIGH)** | `.github/workflows/` | مخزن فاقد فایل `.github/workflows/metarang-core.yml` برای خود در `origin/main` است و `0` تست واحد برای `302` خط کد اسکریپت‌های ادمین پایتون دارد. |
 | **`SEC-GH-03`** | **بالا (HIGH)** | `scripts/configure_repo_standards.py:32-36,59-127` | فهرست `REQUIRED_CHECKS` فاقد `security-gate / security-summary-gate` است؛ محافظت شاخه گزینه‌های `enforce_admins` و `require_code_owner_reviews` را غیرفعال می‌کند؛ فراخوانی‌های تغییردهنده API تابع `raise_for_status()` را بررسی نمی‌کنند. |
-| **`SEC-GH-04`** | **متوسط (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | عدد قدیمی `35 Repositories` در پروفایل (در همین نسخه به `40` اصلاح شد)، ارجاع `SECURITY.md` به `security-gate` قدیمی و نبود `requirements.txt` پین‌شده برای اسکریپت‌ها. |
+| **`SEC-GH-04`** | **متوسط (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | عدد ایستا و قدیمی مخازن در پروفایل (در همین نسخه به‌صورت پویا با `task-hub/schema/repo-registry.json` و ۴۱ مخزن فعال هم‌تراز شد)، ارجاع `SECURITY.md` به `security-gate` قدیمی و نبود `requirements.txt` پین‌شده برای اسکریپت‌ها. |
 
 **بدهی فنی و نقشه راه اصلاح (`MR-AUDIT-REM-03`):** یافته‌های `PERF-GH-01` (واکشی مجدد صفحه‌بندی تیم‌ها در هر فراخوانی `ensure_team()`)، `DEBT-GH-01` (نبود ۱۱ مخزن جدید در `repo-migration-map.json`) و `TEST-GH-01` (نبود تست خودکار) در قالب چهار تسک `MR-GH-01-FIX-CORE-TEMPLATE` (`P0`)، `MR-GH-02-HARDEN-REPO-STD-SCRIPT` (`P0`)، `MR-GH-03-SECURITY-MD-SYNC` (`P1`) و `MR-GH-04-PYTHON-TESTS` (`P1`) برنامه‌ریزی شده‌اند تا آمادگی ممیزی از **`85%`** به **`96%+`** ارتقا یابد.
 

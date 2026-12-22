@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-21T07:50:00Z | MR-IDEA-RFC-001-BIRTH-REPO041-MFL -->
+<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -12,7 +12,7 @@
 
 **官方语言（7/7）：** [English](https://github.com/WORLD-OF-METARANG/.github/blob/main/profile/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ja.md)
 
-> **架构角色（`devops-cybersecurity` · `REPO-002`）：** **Metarang 国际开源元宇宙**全部 **40 个活跃仓库**的宪章级 GitHub 组织主页、默认社区健康标准（Community Health）、嵌套团队 RBAC 清单与自动化配置 CLI 中枢。
+> **架构角色（`devops-cybersecurity` · `REPO-002`）：** **Metarang 国际开源元宇宙**全部活跃仓库（**41 个**，由 `task-hub/schema/repo-registry.json` 动态管理）的宪章级 GitHub 组织主页、默认社区健康标准（Community Health）、嵌套团队 RBAC 清单与自动化配置 CLI 中枢。
 <!-- METARANG-7LANG-HEADER-END -->
 
 <!-- METARANG-ARCH-BANNER-START -->
@@ -45,15 +45,15 @@
 
 ---
 
-## 1. 架构角色、40 仓库七大工程领域与四维治理分类法
+## 1. 架构角色、全生态活跃仓库（41 个）七大工程领域与四维治理分类法
 
-**Metarang 国际开源元宇宙（`WORLD-OF-METARANG`）** 是由 **Paradise Supply Chain Holding（天堂供应链控股集团，成立于 2009 年 / 伊朗历 1388 年；项目启动于 2021 年 4 月，2022 年 11 月首次投产上线）** 运营的开源 3D 平行世界元宇宙生态。超大规模架构的每一层——涵盖 Next.js/React 门户、Go 微服务、**时间隧道统一身份认证 (Time-Tunnel SSO)**、Laravel API、Unity 6 空间世界、Solidity 智能合约、AI/MCP 智能体以及 **ci-actions@v2 四重零妥协质量门禁**——均在 **40 个活跃仓库**中完全透明开源构建。
+**Metarang 国际开源元宇宙（`WORLD-OF-METARANG`）** 是由 **Paradise Supply Chain Holding（天堂供应链控股集团，成立于 2009 年 / 伊朗历 1388 年；项目启动于 2021 年 4 月，2022 年 11 月首次投产上线）** 运营的开源 3D 平行世界元宇宙生态。超大规模架构的每一层——涵盖 Next.js/React 门户、Go 微服务、**时间隧道统一身份认证 (Time-Tunnel SSO)**、Laravel API、Unity 6 空间世界、Solidity 智能合约、AI/MCP 智能体以及 **ci-actions@v2 四重零妥协质量门禁**——均在 **全部活跃仓库（41 个）**中完全透明开源构建。
 
 **`WORLD-OF-METARANG/.github`**（`REPO-002` / 运维别名 `REPO-037`）承担 **Tier-0 宪章级中枢（`Tier-0-Constitutional`）** 角色。它发布组织主页（`profile/README.md`），向全组织分发默认社区健康文件（`CODE_OF_CONDUCT.md`、`CONTRIBUTING.md`、`SECURITY.md`、`PULL_REQUEST_TEMPLATE.md`、`.github/ISSUE_TEMPLATE/{config,bug_report}.yml`），存储嵌套团队 RBAC 层级（`governance/org-teams.json`：6 个父级部门、19 个子团队）与 29 个历史迁移仓库映射（`governance/repo-migration-map.json`），托管工作流调用模板（`templates/metarang-core.yml`），并提供 3 个面向 GitHub REST API 的 Python 治理脚本（共 `302` 行代码）。
 
-### 1.1 七大科学与工程领域（全部 40 个活跃仓库）
+### 1.1 七大科学与工程领域（全部活跃仓库（41 个））
 
-| 工程领域 | 活跃仓库（共 40 个） | 核心技术栈与架构职责 |
+| 工程领域 | 活跃仓库（动态 41 个） | 核心技术栈与架构职责 |
 | :--- | :--- | :--- |
 | **1. UI/UX、空间设计与媒体（2）** | `ui-ux`, `metarang-media` | Figma 设计系统、Web/移动/VR 空间 UX、RTL/LTR 规范、自动化媒体引擎 |
 | **2. 现代前端工程（6）** | `web-nextjs`, `app-reactjs`, `sso-web`, `shop-3d-web`, `faqhub-web`, `map-web` | Next.js 15–16、React 19、Vite 7–8、TypeScript 5.9、TailwindCSS 4、Three.js、MapLibre GL、Playwright |
@@ -96,10 +96,10 @@ flowchart TB
         TPL["templates/metarang-core.yml\n(需 P0 同步至 ci-actions@v2)"]
     end
 
-    subgraph Ecosystem["40 个组织仓库"]
+    subgraph Ecosystem["全部组织活跃仓库（41 个）"]
         HUB["task-hub\n(统一任务单点入口)"]
         CI["ci-actions@v2\n(四重零妥协质量门禁)"]
-        ALL["全部 40 个 WORLD-OF-METARANG 仓库\n(继承模板与分支保护)"]
+        ALL["全部 WORLD-OF-METARANG 活跃仓库（41 个）\n(继承模板与分支保护)"]
     end
 
     HEALTH -->|"GitHub 自动继承"| ALL
@@ -116,7 +116,7 @@ sequenceDiagram
     participant DotGH as WORLD-OF-METARANG/.github
     participant GHAPI as GitHub REST API (2022-11-28)
     participant Hub as WORLD-OF-METARANG/task-hub
-    participant Repos as 40 个组织仓库
+    participant Repos as 全部组织活跃仓库 (41)
 
     Admin->>DotGH: 在非中枢仓库创建 Issue
     DotGH-->>Admin: ISSUE_TEMPLATE/config.yml 将任务重定向至 task-hub
@@ -165,7 +165,7 @@ sequenceDiagram
 
 ### 4.2 核实契约属性与标准化配置片段
 
-`code-graph` 核实状态：`org_teams_parent_divisions=6`、`migration_map_repositories=29`、`active_org_repositories=40`、`profile_readme_path="profile/README.md"`、`self_ci_workflow_present=false`，且模板偏移已在 `SEC-GH-01` 登记。
+`code-graph` 核实状态：`org_teams_parent_divisions=6`、`migration_map_repositories=29`、`active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`)、`profile_readme_path="profile/README.md"`、`self_ci_workflow_present=false`，且模板偏移已在 `SEC-GH-01` 登记。
 
 ```python
 # scripts/configure_repo_standards.py — 五阶段幂等标准化契约
@@ -239,7 +239,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | **`SEC-GH-01`** | **严重 (CRITICAL)** | `templates/metarang-core.yml:20-45` | 4 个可复用作业仍指向 `.github` 下可变的旧版 `@main` 路径而非 `ci-actions@v2`；`ai-spec-gate` 在 `needs` 中缺失 `security-gate`；第 45 行存在错误的单花括号 `${ secrets.GEMINI_API_KEY }`。 |
 | **`SEC-GH-02`** | **高危 (HIGH)** | `.github/workflows/` | 仓库在 `origin/main` 缺少自身的 `.github/workflows/metarang-core.yml` 调用工作流，且 `302` 行高权限 Python 管理脚本仅有 `0` 个单元测试。 |
 | **`SEC-GH-03`** | **高危 (HIGH)** | `scripts/configure_repo_standards.py:32-36,59-127` | `REQUIRED_CHECKS` 缺失 `security-gate / security-summary-gate`；分支保护关闭了 `enforce_admins` 与 `require_code_owner_reviews`；写操作请求未调用 `raise_for_status()`。 |
-| **`SEC-GH-04`** | **中危 (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | 旧版主页标注过期的 `35 Repositories`（此处已更新为 `40`），`SECURITY.md` 仍引用旧版 `security-gate`，脚本缺少版本锁定的 `requirements.txt`。 |
+| **`SEC-GH-04`** | **中危 (MEDIUM)** | `profile/README.md`, `SECURITY.md`, `scripts/*.py` | 静态仓库计数已对齐至 `task-hub/schema/repo-registry.json` 动态清单（41 个活跃仓库），`SECURITY.md` 仍引用旧版 `security-gate`，脚本缺少版本锁定的 `requirements.txt`。 |
 
 **技术债与整改路线图（`MR-AUDIT-REM-03`）：** `PERF-GH-01`（`ensure_team()` 每次调用重复分页拉取组织团队）、`DEBT-GH-01`（11 个新仓库未纳入 `repo-migration-map.json`）及 `TEST-GH-01`（零测试）已拆解为 `MR-GH-01-FIX-CORE-TEMPLATE`（`P0`）、`MR-GH-02-HARDEN-REPO-STD-SCRIPT`（`P0`）、`MR-GH-03-SECURITY-MD-SYNC`（`P1`）与 `MR-GH-04-PYTHON-TESTS`（`P1`），目标将审计就绪度从 **`85%`** 提升至 **`96%+`**。
 
@@ -258,7 +258,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | :--- | :--- | :--- |
 | **`audit-engine`** | `catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md` | 408 信号自动化审计、就绪度评分与实时 SVG 徽章发布。 |
 | **`code-graph`** | `snapshots/repos/.github.symbols.json` | AST 符号图谱索引与合并前爆炸半径校验。 |
-| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | 40 仓库权威拓扑元数据与 AI 代理上下文指南。 |
+| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | 全生态活跃仓库（41 个）权威拓扑元数据与 AI 代理上下文指南。 |
 | **`task-hub`** | `https://github.com/WORLD-OF-METARANG/task-hub` | 单点任务入口、XP 贡献积分账本与国际工程履历、3D 架构地图。 |
 | **`ci-actions`** | `https://github.com/WORLD-OF-METARANG/ci-actions`（`@v2`） | 集中式 ci-actions@v2 四重零妥协质量门禁引擎。 |
 | **`ai-mcp-server`** | `https://mcp.metarang.com/mcp` | 面向 AI 代理与 CLI 的远程 Streamable HTTP MCP 网关。 |

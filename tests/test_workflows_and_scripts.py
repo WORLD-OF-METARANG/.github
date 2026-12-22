@@ -176,6 +176,68 @@ class TestOrgGithubWorkflowsAndScripts(unittest.TestCase):
                 control_plane_repos={"task-hub"},
             )
 
+    def test_ruleset_standards_idempotent_create_update_and_fail_closed(self):
+        spec = importlib.util.spec_from_file_location(
+            "ruleset_standards", REPO_ROOT / "scripts" / "ruleset_standards.py"
+        )
+        rmod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(rmod)
+
+        payload = rmod.build_main_ruleset_payload(
+            default_branch="main",
+            required_checks=["governance", "auto-ci / ci-summary-gate"],
+            require_codeowners=True,
+            governance_app_id=123456,
+        )
+        self.assertEqual(payload["enforcement"], "active")
+        self.assertEqual(payload["conditions"]["ref_name"]["include"], ["refs/heads/main"])
+        actor_types = {a["actor_type"] for a in payload["bypass_actors"]}
+        self.assertIn("RepositoryRole", actor_types)
+        self.assertIn("Integration", actor_types)
+
+        # Idempotent create when absent
+        calls = []
+
+        def fake_create(method, api_path, body):
+            calls.append((method, api_path))
+            if method == "GET":
+                return 200, []
+            if method == "POST":
+                return 201, {"id": 99}
+            return 500, {}
+
+        created = rmod.sync_repo_ruleset(
+            fake_create, "WORLD-OF-METARANG", ".github", "main", ["auto-ci / ci-summary-gate"], True, 123456, apply=True
+        )
+        self.assertEqual(created["action"], "created")
+        self.assertEqual(created["ruleset_id"], 99)
+
+        # Idempotent update when present
+        def fake_update(method, api_path, body):
+            if method == "GET":
+                return 200, [{"id": 77, "name": rmod.RULESET_NAME}]
+            if method == "PUT" and api_path.endswith("/rulesets/77"):
+                return 200, {"id": 77}
+            return 500, {}
+
+        updated = rmod.sync_repo_ruleset(
+            fake_update, "WORLD-OF-METARANG", ".github", "main", ["auto-ci / ci-summary-gate"], True, 123456, apply=True
+        )
+        self.assertEqual(updated["action"], "updated")
+        self.assertEqual(updated["ruleset_id"], 77)
+
+        # 500 failure raises (zero silent swallow)
+        with self.assertRaises(RuntimeError):
+            rmod.sync_repo_ruleset(
+                lambda m, p, b: (500, {"message": "boom"}),
+                "WORLD-OF-METARANG",
+                ".github",
+                "main",
+                ["auto-ci / ci-summary-gate"],
+                apply=True,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
