@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "task_uid": "MR-AUTON-W1-CF-BURN-AND-LEDGER-RESCUE",
+  "organization": "WORLD-OF-METARANG",
+  "purpose": "Canonical GitHub Organization Webhook allowlists and Cloudflare Free-Tier Custom WAF edge filter expressions to arrest Worker invocation burn prior to isolate dispatch.",
+  "max_payload_bytes": 524288,
+  "globally_excluded_events": [
+    "check_run",
+    "check_suite",
+    "workflow_job",
+    "status",
+    "deployment",
+    "deployment_status",
+    "page_build"
+  ],
+  "webhooks": {
+    "task-hub": {
+      "id": "task-hub",
+      "worker_service": "world-of-metarang-governance-worker",
+      "endpoint_path": "/api/github-webhook",
+      "content_type": "application/json",
+      "hmac_header": "X-Hub-Signature-256",
+      "events": [
+        "repository",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "workflow_run"
+      ],
+      "excluded_events": [
+        "check_run",
+        "check_suite",
+        "workflow_job",
+        "status",
+        "deployment",
+        "deployment_status",
+        "page_build",
+        "push"
+      ],
+      "max_payload_bytes": 524288,
+      "pruned_http_status": 202
+    },
+    "github-bale-router": {
+      "id": "github-bale-router",
+      "worker_service": "metarang-github-bale-router",
+      "endpoint_path": "/",
+      "content_type": "application/json",
+      "hmac_header": "X-Hub-Signature-256",
+      "events": [
+        "push",
+        "pull_request",
+        "issues",
+        "issue_comment",
+        "pull_request_review_comment",
+        "pull_request_review",
+        "release",
+        "star",
+        "fork",
+        "workflow_run",
+        "discussion"
+      ],
+      "excluded_events": [
+        "check_run",
+        "check_suite",
+        "workflow_job",
+        "status",
+        "deployment",
+        "deployment_status",
+        "page_build"
+      ],
+      "max_payload_bytes": 524288,
+      "pruned_http_status": 202
+    }
+  },
+  "cloudflare_waf_free_tier": {
+    "plan": "Cloudflare Free (Custom WAF Rules)",
+    "phase": "http_request_firewall_custom",
+    "action": "block",
+    "max_payload_bytes": 524288,
+    "task_hub_expression": "(http.request.method eq \"POST\" and http.request.uri.path eq \"/api/github-webhook\" and ((not any(http.request.headers[\"x-github-event\"][*] in {\"repository\" \"issues\" \"issue_comment\" \"pull_request\" \"workflow_run\"})) or http.request.body.size gt 524288))",
+    "github_bale_router_expression": "(http.request.method eq \"POST\" and http.request.uri.path eq \"/\" and ((not any(http.request.headers[\"x-github-event\"][*] in {\"ping\" \"push\" \"pull_request\" \"issues\" \"issue_comment\" \"pull_request_review_comment\" \"pull_request_review\" \"release\" \"star\" \"fork\" \"workflow_run\" \"discussion\"})) or http.request.body.size gt 524288))",
+    "recommended_combined_expression": "((http.request.method eq \"POST\" and http.request.uri.path eq \"/api/github-webhook\" and ((not any(http.request.headers[\"x-github-event\"][*] in {\"repository\" \"issues\" \"issue_comment\" \"pull_request\" \"workflow_run\"})) or http.request.body.size gt 524288)) or (http.request.method eq \"POST\" and http.request.uri.path eq \"/\" and ((not any(http.request.headers[\"x-github-event\"][*] in {\"ping\" \"push\" \"pull_request\" \"issues\" \"issue_comment\" \"pull_request_review_comment\" \"pull_request_review\" \"release\" \"star\" \"fork\" \"workflow_run\" \"discussion\"})) or http.request.body.size gt 524288)))"
+  }
+}
