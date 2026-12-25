@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
+<!-- METARANG-DOC-REV: 2026-12-25T20:30:00Z | MR-FIX-GITHUB-SEC-GH-03 -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -12,7 +12,7 @@
 
 **公式言語（7/7）：** [English](https://github.com/WORLD-OF-METARANG/.github/blob/main/profile/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ja.md)
 
-> **アーキテクチャ役割（`devops-cybersecurity` · `REPO-002`）：** **Metarang オープンソースメタバース**の全 **40 アクティブリポジトリ**を統治する憲章級 GitHub 組織プロフィール、標準コミュニティヘルスファイル、階層型チーム RBAC マニフェスト、およびプロビジョニング CLI ハブ。
+> **アーキテクチャ役割（`devops-cybersecurity` · `REPO-002`）：** **Metarang オープンソースメタバース**の全 **41 アクティブリポジトリ**を統治する憲章級 GitHub 組織プロフィール、標準コミュニティヘルスファイル、階層型チーム RBAC マニフェスト、およびプロビジョニング CLI ハブ。
 <!-- METARANG-7LANG-HEADER-END -->
 
 <!-- METARANG-ARCH-BANNER-START -->
@@ -47,7 +47,7 @@
 
 ## 1. アーキテクチャ役割、全アクティブリポジトリ（41）の 7 科学・工学領域と 4D ガバナンス分類
 
-**Metarang オープンソースメタバース（`WORLD-OF-METARANG`）** は、**Paradise Supply Chain Holding**（2009 年 / イラン暦 1388 年設立、2021 年 4 月プロジェクト始動、2022 年 11 月初回実運用開始）の下で運営される国際オープンソース 3D パラレルワールドエコシステムです。Next.js/React ポータル、Go マイクロサービス、**タイムトンネル統合認証 (Time-Tunnel SSO)**、Laravel API、Unity 6 空間ワールド、Solidity スマートコントラクト、AI/MCP エージェント、および **ci-actions@v2 4段階ゼロオーバーライド品質ゲート** に至る全レイヤーを、**40 のアクティブリポジトリ**で透明に開発しています。
+**Metarang オープンソースメタバース（`WORLD-OF-METARANG`）** は、**Paradise Supply Chain Holding**（2009 年 / イラン暦 1388 年設立、2021 年 4 月プロジェクト始動、2022 年 11 月初回実運用開始）の下で運営される国際オープンソース 3D パラレルワールドエコシステムです。Next.js/React ポータル、Go マイクロサービス、**タイムトンネル統合認証 (Time-Tunnel SSO)**、Laravel API、Unity 6 空間ワールド、Solidity スマートコントラクト、AI/MCP エージェント、および **ci-actions@v2 4段階ゼロオーバーライド品質ゲート** に至る全レイヤーを、**41 のアクティブリポジトリ**で透明に開発しています。
 
 **`WORLD-OF-METARANG/.github`**（`REPO-002` / 運用エイリアス `REPO-037`）は **Tier-0 憲章ハブ（`Tier-0-Constitutional`）** として機能します。組織の公開ランディングページ（`profile/README.md`）を発行し、組織既定のコミュニティヘルスファイル（`CODE_OF_CONDUCT.md`、`CONTRIBUTING.md`、`SECURITY.md`、`PULL_REQUEST_TEMPLATE.md`、`.github/ISSUE_TEMPLATE/{config,bug_report}.yml`）を全リポジトリへ継承させ、6 親部門・19 子チームの RBAC 定義（`governance/org-teams.json`）と 29 旧リポジトリ移行マップ（`governance/repo-migration-map.json`）、ワークフロー呼び出しテンプレート（`templates/metarang-core.yml`）、および GitHub REST API 向け Python 管理スクリプト 3 本（`302` LOC）を提供します。
 
@@ -116,7 +116,7 @@ sequenceDiagram
     participant DotGH as WORLD-OF-METARANG/.github
     participant GHAPI as GitHub REST API (2022-11-28)
     participant Hub as WORLD-OF-METARANG/task-hub
-    participant Repos as 40 組織リポジトリ
+    participant Repos as 41 組織リポジトリ
 
     Admin->>DotGH: 非ハブリポジトリで Issue を起票
     DotGH-->>Admin: ISSUE_TEMPLATE/config.yml がタスクを task-hub へ誘導
@@ -165,15 +165,16 @@ sequenceDiagram
 
 ### 4.2 検証済み契約プロパティと標準化 CLI スニペット
 
-`code-graph` 検証結果：`org_teams_parent_divisions=6`、`migration_map_repositories=29`、`active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`)、`profile_readme_path="profile/README.md"`、`self_ci_workflow_present=false`、および `SEC-GH-01` のテンプレート乖離。
+`code-graph` 検証結果：`org_teams_parent_divisions=6`、`migration_map_repositories=29`、`active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`)、`profile_readme_path="profile/README.md"`、`self_ci_workflow_present=true`、および `SEC-GH-01` のテンプレート乖離。
 
 ```python
 # scripts/configure_repo_standards.py — 5 段階の冪等標準化コントラクト
 REQUIRED_CHECKS = [
     "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
     "auto-ci / ci-summary-gate",
+    "security-gate / security-summary-gate",
+    "arbitration-gate / governance-arbitration-quorum",
     "ai-spec-gate / gemini-spec-hard-gate",
-    # 計画中の P0 是正 (SEC-GH-03): "security-gate / security-summary-gate" を追加
 ]
 # configure_one(repo_cfg, apply=False) の 5 ステップ:
 # 1) 既定ブランチ HEAD に不変タグ refs/tags/archive/pre-migration-v0 を作成
@@ -189,7 +190,7 @@ REQUIRED_CHECKS = [
 
 ```bash
 # 1. Python 実行時依存をインストール（固定化は SEC-GH-04 / MR-GH-03 で追跡）
-python3 -m pip install requests
+python3 -m pip install -r requirements.txt
 
 # 2. .pyc を生成しない必須構文チェック
 PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile \
@@ -273,9 +274,9 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 - **標準ロールとアーキテクチャ層:** `.github` · `core` / `governance-org-profile` (`ci_profile: org-profile`) — Organization profile, community health files & GitHub org governance bootstrap | پروفایل سازمانی، اسناد حاکمیتی و اسکریپت‌های استانداردسازی گیت‌هاب متارنگ
 - **GOV-STAGE-11 デリバリー経路:** 標準ガバナンス保護 `PR -> main` (`dokploy_stage_enabled: false`)
-- **ガバナンス制御プレーン:** [`.github`](https://github.com/WORLD-OF-METARANG/.github) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub) · [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) · [`repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) · [`code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) · [`audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) · [`ai-mcp-server`](https://github.com/WORLD-OF-METARANG/ai-mcp-server) · [`github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) · [`core-algorithms`](https://github.com/WORLD-OF-METARANG/core-algorithms) · [リビング憲法 `v2.3.0`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json)
+- **ガバナンス制御プレーン:** [`.github`](https://github.com/WORLD-OF-METARANG/.github) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub) · [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) · [`repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) · [`code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) · [`audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) · [`ai-mcp-server`](https://github.com/WORLD-OF-METARANG/ai-mcp-server) · [`github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) · [`core-algorithms`](https://github.com/WORLD-OF-METARANG/core-algorithms) · [リビング憲法 `v2.9.0`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json)
 - **上流プロバイダー:** [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub)
 - **下流コンシューマー（`LOCKSTEP` ピア）:** なし（独立ノード）
-- **登録済みコアアルゴリズム（`GOV-ALGO-10`）:** [`ALG-DAO-07`](https://github.com/WORLD-OF-METARANG/.github/blob/main/scripts/configure_repo_standards.py#L39-L127) (configure_one) · [中央レジストリ](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json)
+- **登録済みコアアルゴリズム（`GOV-ALGO-10`）:** [`ALG-DAO-07`](https://github.com/WORLD-OF-METARANG/.github/blob/main/scripts/configure_repo_standards.py#L199-L267) (configure_one) · [中央レジストリ](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json)
 - **ライブ 10 タブ Master Google Sheet（公開コメント権限ディープリンク）:** [1. `Discussions_Queue`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003) · [2. `Repo_Registry`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0) · [3. `Issues_Queue`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002) · [4. `Dashboard_Summary`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001) · [5. `Repo_Readmes_Master`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027) · [6. `Org_Audit_Snapshots`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005) · [7. `Contributors_Master`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247) · [8. `Forensic_Bugs_Tracker`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838) · [9. `Historical_Tasks_Catalog`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900) · [10. `Core_Algorithms_Registry`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187)
 <!-- METARANG-GOV-GRAPH:END -->

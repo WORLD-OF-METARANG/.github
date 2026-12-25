@@ -1,0 +1,13 @@
+# Byte-compiled / cached Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Node / local tooling & environment secrets
+node_modules/
+.env*
+.DS_Store
+
+# Ephemeral pre-transfer release snapshot output
+releases_snapshot_pre_transfer.json

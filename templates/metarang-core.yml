@@ -18,6 +18,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Least-privilege permissions are scoped explicitly per job below.
+permissions: {}
 
 jobs:
   governance:
@@ -77,6 +78,7 @@ jobs:
       citizen_id: ${{ needs.governance.outputs.citizen_id }}
     secrets:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_POOL: ${{ secrets.GEMINI_API_KEY_POOL }}
 
   semantic-release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

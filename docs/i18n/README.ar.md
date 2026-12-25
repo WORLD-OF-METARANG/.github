@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
+<!-- METARANG-DOC-REV: 2026-12-25T20:30:00Z | MR-FIX-GITHUB-SEC-GH-03 -->
 <div dir="rtl" lang="ar-SA" itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -11,13 +11,13 @@
 
 **اللغات الرسمية (٧/٧):** [English](https://github.com/WORLD-OF-METARANG/.github/blob/main/profile/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ja.md)
 
-> **الدور المعماري (`devops-cybersecurity` · `REPO-002`):** الملف التعريفي الدستوري للمؤسسة على GitHub، ومعايير صحة المجتمع الافتراضية، وبيانات التحكم بالوصول الهرمي للفرق (RBAC)، ومركز أدوات التهيئة البرمجية لجميع **المستودعات النشطة الـ ٤٠** في **عالم متارنغ (ميتافيرس الألوان)**.
+> **الدور المعماري (`devops-cybersecurity` · `REPO-002`):** الملف التعريفي الدستوري للمؤسسة على GitHub، ومعايير صحة المجتمع الافتراضية، وبيانات التحكم بالوصول الهرمي للفرق (RBAC)، ومركز أدوات التهيئة البرمجية لجميع **المستودعات النشطة الـ ٤١** في **عالم متارنغ (ميتافيرس الألوان)**.
 <!-- METARANG-7LANG-HEADER-END -->
 
 <!-- METARANG-ARCH-BANNER-START -->
 <div align="center">
 
-### خريطة البنية العصبية ثلاثية الأبعاد الحية (٤٠ مستودعاً و٨ دورات مؤتمتة)
+### خريطة البنية العصبية ثلاثية الأبعاد الحية (٤١ مستودعاً و٨ دورات مؤتمتة)
 
 <a href="https://world-of-metarang.github.io/task-hub/architecture/">
   <img src="https://raw.githubusercontent.com/WORLD-OF-METARANG/task-hub/main/docs/architecture/preview.png" alt="WORLD-OF-METARANG Live 3D Neural Architecture Map" width="92%" />
@@ -44,15 +44,15 @@
 
 ---
 
-## ١. الدور المعماري، المجالات الهندسية الـ ٧ للمستودعات الـ ٤٠ والتصنيف الحوكمي رباعي الأبعاد
+## ١. الدور المعماري، المجالات الهندسية الـ ٧ للمستودعات الـ ٤١ والتصنيف الحوكمي رباعي الأبعاد
 
-يُعد **عالم متارنغ (ميتافيرس الألوان)** منظومة ميتافيرس دولية مفتوحة المصدر لعالم موازٍ ثلاثي الأبعاد تُدار تحت مظلة **شركة بارادايس القابضة لسلسلة الإمداد (Paradise Supply Chain Holding)** (تأسست عام ٢٠٠٩؛ انطلق المشروع في أبريل ٢٠٢١ وأول إطلاق تشغيلي في نوفمبر ٢٠٢٢). تُهندس جميع طبقات الشبكة فائقة التوسع—بدءاً من واجهات Next.js/React والخدمات المصغّرة بلغة Go و**بوابة الدخول الموحد نفق الزمن (SSO)** وواجهات Laravel وصولاً إلى عوالم Unity 6 والعقود الذكية Solidity ووكلاء AI/MCP و**بوابات الجودة والأمان الأربع ci-actions@v2**—بشفافية كاملة عبر **٤٠ مستودعاً نشطاً**.
+يُعد **عالم متارنغ (ميتافيرس الألوان)** منظومة ميتافيرس دولية مفتوحة المصدر لعالم موازٍ ثلاثي الأبعاد تُدار تحت مظلة **شركة بارادايس القابضة لسلسلة الإمداد (Paradise Supply Chain Holding)** (تأسست عام ٢٠٠٩؛ انطلق المشروع في أبريل ٢٠٢١ وأول إطلاق تشغيلي في نوفمبر ٢٠٢٢). تُهندس جميع طبقات الشبكة فائقة التوسع—بدءاً من واجهات Next.js/React والخدمات المصغّرة بلغة Go و**بوابة الدخول الموحد نفق الزمن (SSO)** وواجهات Laravel وصولاً إلى عوالم Unity 6 والعقود الذكية Solidity ووكلاء AI/MCP و**بوابات الجودة والأمان الأربع ci-actions@v2**—بشفافية كاملة عبر **٤١ مستودعاً نشطاً**.
 
 يمثل مستودع **`WORLD-OF-METARANG/.github`** (`REPO-002` / المعرّف التشغيلي البديل `REPO-037`) **المركز الدستوري من الفئة الصفرية (`Tier-0-Constitutional`)**. فهو ينشر الملف التعريفي الرسمي للمؤسسة (`profile/README.md`)، ويورّث ملفات صحة المجتمع (`CODE_OF_CONDUCT.md` و`CONTRIBUTING.md` و`SECURITY.md` و`PULL_REQUEST_TEMPLATE.md` و`.github/ISSUE_TEMPLATE/{config,bug_report}.yml`) لجميع المستودعات، ويحفظ بيانات هرمية الفرق (`governance/org-teams.json` بـ ٦ أقسام رئيسية و١٩ فريقاً فرعياً) وخريطة ترحيل المستودعات السابقة (`governance/repo-migration-map.json` بـ ٢٩ مستودعاً)، ويستضيف قالب سير العمل (`templates/metarang-core.yml`) و٣ نصوص بايثون إدارية (`302` سطر برمجي) تتخاطب مع GitHub REST API.
 
-### ١.١ المجالات العلمية والهندسية السبعة (جميع المستودعات النشطة الـ ٤٠)
+### ١.١ المجالات العلمية والهندسية السبعة (جميع المستودعات النشطة الـ ٤١)
 
-| المجال العلمي والهندسي | المستودعات النشطة (إجمالي ٤٠) | المكدس التقني ونطاق المعمارية |
+| المجال العلمي والهندسي | المستودعات النشطة (إجمالي ٤١) | المكدس التقني ونطاق المعمارية |
 | :--- | :--- | :--- |
 | **١. تصميم UI/UX والتصميم المكاني والإعلام (٢)** | `ui-ux`, `metarang-media` | نظام تصميم Figma، تجربة الويب/الجوال/الواقع الافتراضي، RTL/LTR، أتمتة الإعلام الذكي |
 | **٢. الواجهات الأمامية الحديثة (٦)** | `web-nextjs`, `app-reactjs`, `sso-web`, `shop-3d-web`, `faqhub-web`, `map-web` | Next.js 15–16، React 19، Vite 7–8، TypeScript 5.9، TailwindCSS 4، Three.js، MapLibre GL، Playwright |
@@ -83,7 +83,7 @@
 
 ## ٢. معمارية الحوكمة المؤسسية عبر المستودعات ومخططات التنفيذ
 
-يرث GitHub تلقائياً ملفات صحة المجتمع من `WORLD-OF-METARANG/.github` عبر المستودعات الـ ٤٠ كافة. ويؤدي فرض `blank_issues_enabled: false` في `.github/ISSUE_TEMPLATE/config.yml` إلى توجيه جميع طلبات المهام والميزات الجديدة حتمياً عبر `contact_links` إلى **`WORLD-OF-METARANG/task-hub`** كنقطة استقبال وحيدة، مما يبقي مستودعات الشيفرة مقتصرة على تقارير الأخطاء المهيكلة (`bug_report.yml`). وتضبط أربع حواف لنطاق التأثير (Blast-Radius) الترابط المؤسسي في `code-graph`: `.github → task-hub` (`redirects_all_feature_and_task_intake`)، `.github → ci-actions` (`provisions_branch_protection_required_checks`)، `.github → repo-topology` (`mirrors_org_team_and_repo_governance_metadata`)، و`audit-engine → .github` (`audits_org_profile_and_community_health_files`).
+يرث GitHub تلقائياً ملفات صحة المجتمع من `WORLD-OF-METARANG/.github` عبر المستودعات الـ ٤١ كافة. ويؤدي فرض `blank_issues_enabled: false` في `.github/ISSUE_TEMPLATE/config.yml` إلى توجيه جميع طلبات المهام والميزات الجديدة حتمياً عبر `contact_links` إلى **`WORLD-OF-METARANG/task-hub`** كنقطة استقبال وحيدة، مما يبقي مستودعات الشيفرة مقتصرة على تقارير الأخطاء المهيكلة (`bug_report.yml`). وتضبط أربع حواف لنطاق التأثير (Blast-Radius) الترابط المؤسسي في `code-graph`: `.github → task-hub` (`redirects_all_feature_and_task_intake`)، `.github → ci-actions` (`provisions_branch_protection_required_checks`)، `.github → repo-topology` (`mirrors_org_team_and_repo_governance_metadata`)، و`audit-engine → .github` (`audits_org_profile_and_community_health_files`).
 
 ```mermaid
 flowchart TB
@@ -95,10 +95,10 @@ flowchart TB
         TPL["templates/metarang-core.yml\n(يتطلب مزامنة P0 إلى ci-actions@v2)"]
     end
 
-    subgraph Ecosystem["٤٠ مستودعاً في المؤسسة"]
+    subgraph Ecosystem["٤١ مستودعاً في المؤسسة"]
         HUB["task-hub\n(نقطة استقبال المهام الموحدة)"]
         CI["ci-actions@v2\n(البوابات الأربع الإلزامية)"]
-        ALL["جميع مستودعات WORLD-OF-METARANG الـ ٤٠\n(القوالب الموروثة وحماية الفروع)"]
+        ALL["جميع مستودعات WORLD-OF-METARANG الـ ٤١\n(القوالب الموروثة وحماية الفروع)"]
     end
 
     HEALTH -->|"توريث تلقائي من GitHub"| ALL
@@ -115,7 +115,7 @@ sequenceDiagram
     participant DotGH as WORLD-OF-METARANG/.github
     participant GHAPI as GitHub REST API (2022-11-28)
     participant Hub as WORLD-OF-METARANG/task-hub
-    participant Repos as المستودعات الـ ٤٠
+    participant Repos as المستودعات الـ ٤١
 
     Admin->>DotGH: فتح تذكرة في مستودع غير مركزي
     DotGH-->>Admin: يوجّه ISSUE_TEMPLATE/config.yml المهام إلى task-hub
@@ -164,15 +164,16 @@ sequenceDiagram
 
 ### ٤.٢ ملخص التحقق من العقود ومقتطف التهيئة القياسية
 
-خصائص العقد الموثقة في `code-graph`: `org_teams_parent_divisions=6`، `migration_map_repositories=29`، `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`)، `profile_readme_path="profile/README.md"`، `self_ci_workflow_present=false`، مع تسجيل انحراف القالب ضمن `SEC-GH-01`.
+خصائص العقد الموثقة في `code-graph`: `org_teams_parent_divisions=6`، `migration_map_repositories=29`، `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`)، `profile_readme_path="profile/README.md"`، `self_ci_workflow_present=true`، مع تسجيل انحراف القالب ضمن `SEC-GH-01`.
 
 ```python
 # scripts/configure_repo_standards.py — عقد التهيئة القياسية من ٥ مراحل
 REQUIRED_CHECKS = [
     "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
     "auto-ci / ci-summary-gate",
+    "security-gate / security-summary-gate",
+    "arbitration-gate / governance-arbitration-quorum",
     "ai-spec-gate / gemini-spec-hard-gate",
-    # معالجة P0 المخططة (SEC-GH-03): إضافة "security-gate / security-summary-gate"
 ]
 # مراحل configure_one(repo_cfg, apply=False):
 # 1) إنشاء وسم غير قابل للتغيير refs/tags/archive/pre-migration-v0 على HEAD الفرع الافتراضي
@@ -188,7 +189,7 @@ REQUIRED_CHECKS = [
 
 ```bash
 # ١. تثبيت مكتبة requests (تثبيت الإصدار في requirements.txt قيد المتابعة ضمن SEC-GH-04 / MR-GH-03)
-python3 -m pip install requests
+python3 -m pip install -r requirements.txt
 
 # ٢. فحص النحو الإلزامي دون إنشاء ملفات .pyc
 PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile \
@@ -231,7 +232,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 ## ٧. بوابات الجودة والأمان الأربع ci-actions@v2 وملاحظات التدقيق النشطة
 
-تتوحد المستودعات الـ ٤٠ جميعها على **`WORLD-OF-METARANG/ci-actions@v2`** لتطبيق **بوابات الجودة والأمان الأربع ci-actions@v2**: (١) **`governance`** (التزامات Conventional Commits و`Citizen-ID` و`Task-UID` وبيانات `METARANG-HUB-META` وتوقيع `git commit -s` DCO)، (٢) **`auto-ci`** (التحقق الآلي من البناء والاختبار وJSON/YAML)، (٣) **`security-gate`** (فحوصات Gitleaks وSemgrep SAST وTrivy الحاجزة، وتثبيت SHA من ٤٠ خانة لجميع إجراءات الطرف الثالث، ونهايات الأسطر LF، وحظر أي تعليقات لتجاوز أدوات الفحص الأمني)، و(٤) **`ai-spec-gate`** (`gemini-spec-hard-gate` بالتسلسل `needs: [governance, security-gate]`).
+تتوحد المستودعات الـ ٤١ جميعها على **`WORLD-OF-METARANG/ci-actions@v2`** لتطبيق **بوابات الجودة والأمان الأربع ci-actions@v2**: (١) **`governance`** (التزامات Conventional Commits و`Citizen-ID` و`Task-UID` وبيانات `METARANG-HUB-META` وتوقيع `git commit -s` DCO)، (٢) **`auto-ci`** (التحقق الآلي من البناء والاختبار وJSON/YAML)، (٣) **`security-gate`** (فحوصات Gitleaks وSemgrep SAST وTrivy الحاجزة، وتثبيت SHA من ٤٠ خانة لجميع إجراءات الطرف الثالث، ونهايات الأسطر LF، وحظر أي تعليقات لتجاوز أدوات الفحص الأمني)، و(٤) **`ai-spec-gate`** (`gemini-spec-hard-gate` بالتسلسل `needs: [governance, security-gate]`).
 
 | معرّف الملاحظة | الخطورة | الموقع | نتيجة التدقيق الجنائي الموثقة (`AUDIT-v2026.12.19-R3`) |
 | :--- | :---: | :--- | :--- |
@@ -257,7 +258,7 @@ python3 scripts/verify_releases_after_transfer.py verify
 | :--- | :--- | :--- |
 | **`audit-engine`** | `catalog/devops-cybersecurity/.github/FORENSIC_DOSSIER.md` | التدقيق الآلي بـ ٤٠٨ إشارات وحساب الجاهزية ونشر شارات SVG الحية. |
 | **`code-graph`** | `snapshots/repos/.github.symbols.json` | فهرسة رموز AST والتحقق من نطاق التأثير قبل الدمج. |
-| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | البيانات المرجعية للمستودعات الـ ٤٠ وأدلة وكلاء الذكاء الاصطناعي. |
+| **`repo-topology`** | `topology/repos.json` · `topology/agents-guides/.github.GEMINI.md` | البيانات المرجعية للمستودعات الـ ٤١ وأدلة وكلاء الذكاء الاصطناعي. |
 | **`task-hub`** | `https://github.com/WORLD-OF-METARANG/task-hub` | نقطة استقبال المهام الموحدة، سجل نقاط الخبرة XP والسيرة الدولية، والخريطة ثلاثية الأبعاد. |
 | **`ci-actions`** | `https://github.com/WORLD-OF-METARANG/ci-actions` (`@v2`) | المحرك المركزي لبوابات الجودة والأمان الأربع ci-actions@v2. |
 | **`ai-mcp-server`** | `https://mcp.metarang.com/mcp` | بوابة MCP البعيدة لوكلاء الذكاء الاصطناعي وأدوات سطر الأوامر. |
@@ -272,10 +273,10 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 - **الدور المعماري والطبقة:** `.github` · `core` / `governance-org-profile` (`ci_profile: org-profile`) — Organization profile, community health files & GitHub org governance bootstrap | پروفایل سازمانی، اسناد حاکمیتی و اسکریپت‌های استانداردسازی گیت‌هاب متارنگ
 - **مسار التسليم GOV-STAGE-11:** مسار قياسي محكوم بالبوابات `PR -> main` (`dokploy_stage_enabled: false`)
-- **مستودعات مستوى التحكم الحوكمي:** [`.github`](https://github.com/WORLD-OF-METARANG/.github) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub) · [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) · [`repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) · [`code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) · [`audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) · [`ai-mcp-server`](https://github.com/WORLD-OF-METARANG/ai-mcp-server) · [`github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) · [`core-algorithms`](https://github.com/WORLD-OF-METARANG/core-algorithms) · [الدستور الحي `v2.3.0`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json)
+- **مستودعات مستوى التحكم الحوكمي:** [`.github`](https://github.com/WORLD-OF-METARANG/.github) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub) · [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) · [`repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) · [`code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) · [`audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) · [`ai-mcp-server`](https://github.com/WORLD-OF-METARANG/ai-mcp-server) · [`github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) · [`core-algorithms`](https://github.com/WORLD-OF-METARANG/core-algorithms) · [الدستور الحي `v2.9.0`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json)
 - **المزودون الأعلى (Upstream):** [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub)
 - **المستهلكون الأدنى (أقران `LOCKSTEP`):** لا يوجد (عقدة مستقلة أو مستوى تحكم)
-- **الخوارزميات الأساسية المسجلة (`GOV-ALGO-10`):** [`ALG-DAO-07`](https://github.com/WORLD-OF-METARANG/.github/blob/main/scripts/configure_repo_standards.py#L39-L127) (configure_one) · [السجل المركزي](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json)
+- **الخوارزميات الأساسية المسجلة (`GOV-ALGO-10`):** [`ALG-DAO-07`](https://github.com/WORLD-OF-METARANG/.github/blob/main/scripts/configure_repo_standards.py#L199-L267) (configure_one) · [السجل المركزي](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json)
 - **جدول Google المركزي ذو 10 علامات تبويب (روابط مباشرة للتعليق):** [1. `Discussions_Queue`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003) · [2. `Repo_Registry`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0) · [3. `Issues_Queue`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002) · [4. `Dashboard_Summary`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001) · [5. `Repo_Readmes_Master`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027) · [6. `Org_Audit_Snapshots`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005) · [7. `Contributors_Master`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247) · [8. `Forensic_Bugs_Tracker`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838) · [9. `Historical_Tasks_Catalog`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900) · [10. `Core_Algorithms_Registry`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187)
 <!-- METARANG-GOV-GRAPH:END -->
 

@@ -20,11 +20,11 @@ Welcome to the **WORLD-OF-METARANG** open-source ecosystem! Every repository in 
    - `fix(scope): resolve RTL modal overflow on mobile`
    - `chore(deps): align three.js to 0.185`
 4. **Pull Request Requirements (Hard Gates):**
-   Every PR is automatically evaluated by centralized workflows in `WORLD-OF-METARANG/.github`:
+   Every PR is automatically evaluated by centralized workflows in `WORLD-OF-METARANG/ci-actions@v2`:
    - **Mandatory Identity & License:** Must include `Citizen-ID: HM-xxxxxxx` and checked DCO / License Agreement boxes.
    - **100% Automated Tests:** Stack-specific build, lint, unit/E2E, or Foundry tests must pass completely.
-   - **Security Gate:** Must pass `security-gate` (SAST/secrets/dependency audit).
-   - **Gemini AI Spec Hard Gate:** Verifies that all **mandatory** requirements from the linked issue are implemented in the PR diff.
+   - **Security Gate:** Must pass `security-gate / security-summary-gate` (`ci-actions@v2` SAST/secrets/dependency audit).
+   - **Arbitration & Gemini AI Spec Hard Gates:** Must pass 5/5 Control-Plane Arbitration Quorum (`arbitration-gate`) and `gemini-spec-hard-gate` (`ai-spec-gate`).
    - **Human Review:** Requires at least **1 approving review** from the owning team before Squash & Merge.
 5. **KPI Verification & Resume Issuance:**
    After merge, your final score (`S_final = S_task × Q_exec`), AI evaluation report, SLA adherence, and review efficiency are automatically recorded in `WORLD-OF-METARANG/task-hub`.

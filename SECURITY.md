@@ -9,7 +9,7 @@
 - **Response SLA:** Initial acknowledgment within **24 hours**, triage within **72 hours**.
 
 ## Automated Pre-Merge Defense
-All repositories in `WORLD-OF-METARANG` enforce centralized pre-merge checks powered by `WORLD-OF-METARANG/security-gate` (SAST, secret scanning, dependency auditing, and AI Red Team review).
+All repositories in `WORLD-OF-METARANG` enforce centralized Zero-Override pre-merge security gates powered by `WORLD-OF-METARANG/ci-actions@v2` (`reusable-security-gate.yml@v2` — Gitleaks secret scanning, Semgrep SAST, Trivy vulnerability/dependency auditing, 40-char Action SHA pinning, and AI Red Team review).
 
 ---
 

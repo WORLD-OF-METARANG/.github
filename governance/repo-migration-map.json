@@ -6,14 +6,62 @@
   "public_email": "info@metarang.com",
   "security_email": "security@metarang.com",
   "total_transferred_repos": 29,
+  "canonical_active_registry": "WORLD-OF-METARANG/task-hub/schema/repo-registry.json",
+  "consolidated_legacy_repos": {
+    "security-gate": "WORLD-OF-METARANG/ci-actions"
+  },
   "new_platform_repos": [
     {
       "name": ".github",
-      "role": "Organization Profile, Default Community Health Files & Reusable CI/CD Workflows"
+      "role": "Organization Profile, Community Health Defaults, Webhook IaC & Standards Reconciler (ALG-DAO-07)"
+    },
+    {
+      "name": "ci-actions",
+      "role": "Reusable Zero-Override DevSecOps CI/CD Gates, 40-char SHA-Pinned Actions & Arbitration Quorum"
     },
     {
       "name": "task-hub",
-      "role": "Central Task Governance, Template Archive, 7 Science Branches, KPI Ledger & Open-Source Resumes"
+      "role": "Single-Point-of-Entry Governance Ledger, Meritocracy XP, RCA & 10-Tab Master Sheet Hub"
+    },
+    {
+      "name": "repo-topology",
+      "role": "Machine-Readable Polyrepo Dependency Graph, DNA Descriptors & Blast-Radius Maps"
+    },
+    {
+      "name": "core-algorithms",
+      "role": "AST-Fingerprinted Core Domain Algorithms Registry with BigInt WAD/PPM Specifications"
+    },
+    {
+      "name": "github-bale-router",
+      "role": "Zero-KV Cloudflare Worker GitHub-to-Bale Bilingual Router & 3-Bot Failover"
+    },
+    {
+      "name": "metarang-media",
+      "role": "Bilingual GitHub Discussions GEO/SEO Publisher, llms.txt & Social Media Ledger"
+    },
+    {
+      "name": "code-graph",
+      "role": "Go AST Symbol Indexer & Cloudflare D1 FTS5 Polyrepo Code Intelligence Gateway"
+    },
+    {
+      "name": "shared-contracts",
+      "role": "Cross-Repo Protobuf, OpenAPI 3.1, Arbitrum ABIs & i18n Manifest Source of Truth"
+    },
+    {
+      "name": "shared-sdk",
+      "role": "Strict ESM TypeScript & viem/wagmi Client SDK for SSO, Web3, Contracts & i18n"
+    },
+    {
+      "name": "executive-specs",
+      "role": "Living Governance Constitution v2.9.0, Ratified Domain Parameters (B2-01..12) & ADRs"
+    },
+    {
+      "name": "audit-engine",
+      "role": "10-Layer Polyrepo Forensic Auditor, k6 Stage Performance Suite & AE-MOD Anti-Hardcode"
+    },
+    {
+      "name": "multiverse-foundation",
+      "role": "Declarative MFL Compiler (<1000 LOC) & 4-Tier IoT/MCU/Unity/MCP Synthesizer"
     }
   ],
   "repositories": [
