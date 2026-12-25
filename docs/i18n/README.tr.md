@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
+<!-- METARANG-DOC-REV: 2026-12-25T20:30:00Z | MR-FIX-GITHUB-SEC-GH-03 -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -12,7 +12,7 @@
 
 **Resmî Diller (7/7):** [English](https://github.com/WORLD-OF-METARANG/.github/blob/main/profile/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ja.md)
 
-> **Mimari Rol (`devops-cybersecurity` · `REPO-002`):** **Metarang Açık Kaynak Metaverse** ekosisteminin **40 aktif deposunun** tamamını yöneten anayasal GitHub organizasyon profili, varsayılan Topluluk Sağlığı dosyaları, iç içe takım RBAC manifestoları ve yapılandırma CLI merkezi.
+> **Mimari Rol (`devops-cybersecurity` · `REPO-002`):** **Metarang Açık Kaynak Metaverse** ekosisteminin **41 aktif deposunun** tamamını yöneten anayasal GitHub organizasyon profili, varsayılan Topluluk Sağlığı dosyaları, iç içe takım RBAC manifestoları ve yapılandırma CLI merkezi.
 <!-- METARANG-7LANG-HEADER-END -->
 
 <!-- METARANG-ARCH-BANNER-START -->
@@ -47,7 +47,7 @@
 
 ## 1. Mimari Rol, Tüm Aktif Depolar (41) için 7 Mühendislik Alanı ve 4B Yönetişim Taksonomisi
 
-**Metarang Açık Kaynak Metaverse (`WORLD-OF-METARANG`)**, **Paradise Supply Chain Holding** (kuruluş 2009 / 1388 SH; proje başlangıcı Nisan 2021; ilk canlı sürüm Kasım 2022) bünyesinde yürütülen uluslararası açık kaynaklı bir 3B paralel dünya metaverse ekosistemidir. Next.js/React portalları, Go mikroservisleri, **Zaman Tüneli Tekli Oturum Açma (SSO)**, Laravel API'leri, Unity 6 dünyaları, Solidity akıllı sözleşmeleri, AI/MCP ajanları ve **ci-actions@v2 Dörtlü Zorunlu Kalite Kapısı** dâhil tüm katmanlar **40 aktif depo** boyunca şeffaf biçimde geliştirilmektedir.
+**Metarang Açık Kaynak Metaverse (`WORLD-OF-METARANG`)**, **Paradise Supply Chain Holding** (kuruluş 2009 / 1388 SH; proje başlangıcı Nisan 2021; ilk canlı sürüm Kasım 2022) bünyesinde yürütülen uluslararası açık kaynaklı bir 3B paralel dünya metaverse ekosistemidir. Next.js/React portalları, Go mikroservisleri, **Zaman Tüneli Tekli Oturum Açma (SSO)**, Laravel API'leri, Unity 6 dünyaları, Solidity akıllı sözleşmeleri, AI/MCP ajanları ve **ci-actions@v2 Dörtlü Zorunlu Kalite Kapısı** dâhil tüm katmanlar **41 aktif depo** boyunca şeffaf biçimde geliştirilmektedir.
 
 **`WORLD-OF-METARANG/.github`** (`REPO-002` / operasyonel takma ad `REPO-037`), organizasyonun **Tier-0 Anayasal Merkezi (`Tier-0-Constitutional`)** olarak görev yapar. Organizasyon profilini (`profile/README.md`) yayımlar, organizasyon geneli Topluluk Sağlığı varsayılanlarını (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{config,bug_report}.yml`) dağıtır, iç içe takım RBAC hiyerarşisini (`governance/org-teams.json`: 6 ana bölüm, 19 alt takım) ve 29 eski deponun geçiş haritasını (`governance/repo-migration-map.json`) barındırır, `templates/metarang-core.yml` şablonunu tutar ve GitHub REST API için 3 Python yönetim betiği (`302` LOC) sağlar.
 
@@ -116,7 +116,7 @@ sequenceDiagram
     participant DotGH as WORLD-OF-METARANG/.github
     participant GHAPI as GitHub REST API (2022-11-28)
     participant Hub as WORLD-OF-METARANG/task-hub
-    participant Repos as 40 Organizasyon Deposu
+    participant Repos as 41 Organizasyon Deposu
 
     Admin->>DotGH: Merkez dışı bir depoda Issue açar
     DotGH-->>Admin: ISSUE_TEMPLATE/config.yml görevleri task-hub'a yönlendirir
@@ -165,15 +165,16 @@ sequenceDiagram
 
 ### 4.2 Doğrulanmış Sözleşme Özellikleri ve CLI Şablonu
 
-`code-graph` doğrulaması: `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`), `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=false` ve `SEC-GH-01` şablon sapması.
+`code-graph` doğrulaması: `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`), `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=true` ve `SEC-GH-01` şablon sapması.
 
 ```python
 # scripts/configure_repo_standards.py — 5 aşamalı idempotent standartlaştırma sözleşmesi
 REQUIRED_CHECKS = [
     "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
     "auto-ci / ci-summary-gate",
+    "security-gate / security-summary-gate",
+    "arbitration-gate / governance-arbitration-quorum",
     "ai-spec-gate / gemini-spec-hard-gate",
-    # Planlanan P0 düzeltmesi (SEC-GH-03): "security-gate / security-summary-gate" eklenecek
 ]
 # configure_one(repo_cfg, apply=False) aşamaları:
 # 1) Varsayılan dal HEAD üzerinde değişmez refs/tags/archive/pre-migration-v0 etiketi oluşturur
@@ -189,7 +190,7 @@ REQUIRED_CHECKS = [
 
 ```bash
 # 1. Python çalışma zamanı bağımlılığını yükleyin (sürüm sabitleme SEC-GH-04 / MR-GH-03 içinde izlenir)
-python3 -m pip install requests
+python3 -m pip install -r requirements.txt
 
 # 2. .pyc üretmeden zorunlu sözdizimi doğrulaması
 PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile \
@@ -273,9 +274,9 @@ Tüm 41 depo **`WORLD-OF-METARANG/ci-actions@v2`** üzerinde birleşerek **ci-ac
 
 - **Resmî Rol ve Mimari Katman:** `.github` · `core` / `governance-org-profile` (`ci_profile: org-profile`) — Organization profile, community health files & GitHub org governance bootstrap | پروفایل سازمانی، اسناد حاکمیتی و اسکریپت‌های استانداردسازی گیت‌هاب متارنگ
 - **GOV-STAGE-11 Teslimat Hattı:** Standart yönetişim kapılı `PR -> main` (`dokploy_stage_enabled: false`)
-- **Yönetişim Kontrol Düzlemi Depoları:** [`.github`](https://github.com/WORLD-OF-METARANG/.github) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub) · [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) · [`repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) · [`code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) · [`audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) · [`ai-mcp-server`](https://github.com/WORLD-OF-METARANG/ai-mcp-server) · [`github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) · [`core-algorithms`](https://github.com/WORLD-OF-METARANG/core-algorithms) · [Yaşayan Anayasa `v2.3.0`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json)
+- **Yönetişim Kontrol Düzlemi Depoları:** [`.github`](https://github.com/WORLD-OF-METARANG/.github) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub) · [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) · [`repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) · [`code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) · [`audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) · [`ai-mcp-server`](https://github.com/WORLD-OF-METARANG/ai-mcp-server) · [`github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) · [`core-algorithms`](https://github.com/WORLD-OF-METARANG/core-algorithms) · [Yaşayan Anayasa `v2.9.0`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json)
 - **Üst Akış Sağlayıcılar:** [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub)
 - **Alt Akış Tüketiciler (`LOCKSTEP` Eşleri):** Yok (bağımsız düğüm)
-- **Kataloglanmış Çekirdek Algoritmalar (`GOV-ALGO-10`):** [`ALG-DAO-07`](https://github.com/WORLD-OF-METARANG/.github/blob/main/scripts/configure_repo_standards.py#L39-L127) (configure_one) · [Merkezî Kayıt Defteri](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json)
+- **Kataloglanmış Çekirdek Algoritmalar (`GOV-ALGO-10`):** [`ALG-DAO-07`](https://github.com/WORLD-OF-METARANG/.github/blob/main/scripts/configure_repo_standards.py#L199-L267) (configure_one) · [Merkezî Kayıt Defteri](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json)
 - **Canlı 10 Sekmeli Master Google Sheet (Herkese Açık Yorumcu Bağlantıları):** [1. `Discussions_Queue`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003) · [2. `Repo_Registry`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0) · [3. `Issues_Queue`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002) · [4. `Dashboard_Summary`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001) · [5. `Repo_Readmes_Master`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027) · [6. `Org_Audit_Snapshots`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005) · [7. `Contributors_Master`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247) · [8. `Forensic_Bugs_Tracker`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838) · [9. `Historical_Tasks_Catalog`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900) · [10. `Core_Algorithms_Registry`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187)
 <!-- METARANG-GOV-GRAPH:END -->

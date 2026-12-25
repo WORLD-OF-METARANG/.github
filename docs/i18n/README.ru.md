@@ -1,5 +1,5 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<!-- METARANG-DOC-REV: 2026-12-22T21:38:53Z | MR-PATH1-GOV-CLOSURE-WAVE-B -->
+<!-- METARANG-DOC-REV: 2026-12-25T20:30:00Z | MR-FIX-GITHUB-SEC-GH-03 -->
 <div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / .github" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/.github" />
@@ -12,7 +12,7 @@
 
 **Официальные языки (7/7):** [English](https://github.com/WORLD-OF-METARANG/.github/blob/main/profile/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/.github/blob/main/docs/i18n/README.ja.md)
 
-> **Архитектурная роль (`devops-cybersecurity` · `REPO-002`):** Конституционный профиль организации GitHub, стандартные файлы сообщества (Community Health), манифесты вложенного RBAC команд и CLI-центр настройки для всех **40 активных репозиториев** экосистемы **Метавселенная Метаранг**.
+> **Архитектурная роль (`devops-cybersecurity` · `REPO-002`):** Конституционный профиль организации GitHub, стандартные файлы сообщества (Community Health), манифесты вложенного RBAC команд и CLI-центр настройки для всех **41 активного репозитория** экосистемы **Метавселенная Метаранг**.
 <!-- METARANG-7LANG-HEADER-END -->
 
 <!-- METARANG-ARCH-BANNER-START -->
@@ -47,7 +47,7 @@
 
 ## 1. Архитектурная роль, 7 доменов (41 репозиториев) и 4D-таксономия управления
 
-**Метавселенная Метаранг (`WORLD-OF-METARANG`)** — международная открытая 3D-метавселенная параллельного мира под управлением **Paradise Supply Chain Holding** (основан в 2009 году / 1388 SH; старт проекта в апреле 2021 года; первый рабочий запуск в ноябре 2022 года). Каждый слой гипермасштабной архитектуры — порталы Next.js/React, микросервисы на Go, **Единый вход «Туннель времени» (SSO)**, API на Laravel, миры Unity 6, смарт-контракты Solidity, ИИ/MCP-агенты и **Четыре обязательных шлюза ci-actions@v2** — разрабатывается полностью открыто в рамках **40 активных репозиториев**.
+**Метавселенная Метаранг (`WORLD-OF-METARANG`)** — международная открытая 3D-метавселенная параллельного мира под управлением **Paradise Supply Chain Holding** (основан в 2009 году / 1388 SH; старт проекта в апреле 2021 года; первый рабочий запуск в ноябре 2022 года). Каждый слой гипермасштабной архитектуры — порталы Next.js/React, микросервисы на Go, **Единый вход «Туннель времени» (SSO)**, API на Laravel, миры Unity 6, смарт-контракты Solidity, ИИ/MCP-агенты и **Четыре обязательных шлюза ci-actions@v2** — разрабатывается полностью открыто в рамках **41 активного репозитория**.
 
 Репозиторий **`WORLD-OF-METARANG/.github`** (`REPO-002` / операционный псевдоним `REPO-037`) выступает **конституционным ядром уровня `Tier-0-Constitutional`**. Он публикует главную страницу организации (`profile/README.md`), распространяет файлы здоровья сообщества по умолчанию (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/{config,bug_report}.yml`), хранит иерархию команд RBAC (`governance/org-teams.json`: 6 родительских подразделений и 19 дочерних команд) и карту миграции 29 прежних репозиториев (`governance/repo-migration-map.json`), содержит шаблон вызывающего рабочего процесса (`templates/metarang-core.yml`) и поставляет 3 Python-скрипта администрирования (`302` строки кода) для GitHub REST API.
 
@@ -165,15 +165,16 @@ sequenceDiagram
 
 ### 4.2 Подтверждённые свойства контракта и CLI-схема
 
-Состояние контракта в `code-graph`: `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`), `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=false`, а также дрейф шаблона в `SEC-GH-01`.
+Состояние контракта в `code-graph`: `org_teams_parent_divisions=6`, `migration_map_repositories=29`, `active_org_repositories=41` (dynamic via `task-hub/schema/repo-registry.json`), `profile_readme_path="profile/README.md"`, `self_ci_workflow_present=true`, а также дрейф шаблона в `SEC-GH-01`.
 
 ```python
 # scripts/configure_repo_standards.py — 5-этапный идемпотентный контракт стандартизации
 REQUIRED_CHECKS = [
     "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
     "auto-ci / ci-summary-gate",
+    "security-gate / security-summary-gate",
+    "arbitration-gate / governance-arbitration-quorum",
     "ai-spec-gate / gemini-spec-hard-gate",
-    # Запланированное исправление P0 (SEC-GH-03): добавить "security-gate / security-summary-gate"
 ]
 # Этапы configure_one(repo_cfg, apply=False):
 # 1) POST refs/tags/archive/pre-migration-v0 на HEAD ветки по умолчанию
@@ -189,7 +190,7 @@ REQUIRED_CHECKS = [
 
 ```bash
 # 1. Установка зависимости requests (фиксация в requirements.txt запланирована в SEC-GH-04 / MR-GH-03)
-python3 -m pip install requests
+python3 -m pip install -r requirements.txt
 
 # 2. Обязательная проверка синтаксиса без записи .pyc
 PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile \
@@ -273,9 +274,9 @@ python3 scripts/verify_releases_after_transfer.py verify
 
 - **Каноническая роль и слой:** `.github` · `core` / `governance-org-profile` (`ci_profile: org-profile`) — Organization profile, community health files & GitHub org governance bootstrap | پروفایل سازمانی، اسناد حاکمیتی و اسکریپت‌های استانداردسازی گیت‌هاب متارنگ
 - **Маршрут доставки GOV-STAGE-11:** Стандартный защищённый `PR -> main` (`dokploy_stage_enabled: false`)
-- **Репозитории плоскости управления:** [`.github`](https://github.com/WORLD-OF-METARANG/.github) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub) · [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) · [`repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) · [`code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) · [`audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) · [`ai-mcp-server`](https://github.com/WORLD-OF-METARANG/ai-mcp-server) · [`github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) · [`core-algorithms`](https://github.com/WORLD-OF-METARANG/core-algorithms) · [Живая Конституция `v2.3.0`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json)
+- **Репозитории плоскости управления:** [`.github`](https://github.com/WORLD-OF-METARANG/.github) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub) · [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`executive-specs`](https://github.com/WORLD-OF-METARANG/executive-specs) · [`repo-topology`](https://github.com/WORLD-OF-METARANG/repo-topology) · [`code-graph`](https://github.com/WORLD-OF-METARANG/code-graph) · [`audit-engine`](https://github.com/WORLD-OF-METARANG/audit-engine) · [`ai-mcp-server`](https://github.com/WORLD-OF-METARANG/ai-mcp-server) · [`github-bale-router`](https://github.com/WORLD-OF-METARANG/github-bale-router) · [`core-algorithms`](https://github.com/WORLD-OF-METARANG/core-algorithms) · [Живая Конституция `v2.9.0`](https://github.com/WORLD-OF-METARANG/executive-specs/blob/main/constitution/governance-constitution.json)
 - **Поставщики вверх по потоку (Upstream):** [`ci-actions`](https://github.com/WORLD-OF-METARANG/ci-actions) · [`task-hub`](https://github.com/WORLD-OF-METARANG/task-hub)
 - **Потребители вниз по потоку (`LOCKSTEP`):** Нет (независимый узел)
-- **Каталогизированные алгоритмы ядра (`GOV-ALGO-10`):** [`ALG-DAO-07`](https://github.com/WORLD-OF-METARANG/.github/blob/main/scripts/configure_repo_standards.py#L39-L127) (configure_one) · [Центральный реестр](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json)
+- **Каталогизированные алгоритмы ядра (`GOV-ALGO-10`):** [`ALG-DAO-07`](https://github.com/WORLD-OF-METARANG/.github/blob/main/scripts/configure_repo_standards.py#L199-L267) (configure_one) · [Центральный реестр](https://github.com/WORLD-OF-METARANG/core-algorithms/blob/main/catalog/algorithms-registry.json)
 - **Единая таблица Master Google Sheet (10 вкладок, публичные ссылки):** [1. `Discussions_Queue`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1003#gid=1003) · [2. `Repo_Registry`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=0#gid=0) · [3. `Issues_Queue`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1002#gid=1002) · [4. `Dashboard_Summary`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1001#gid=1001) · [5. `Repo_Readmes_Master`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=656180027#gid=656180027) · [6. `Org_Audit_Snapshots`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1005#gid=1005) · [7. `Contributors_Master`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=483767247#gid=483767247) · [8. `Forensic_Bugs_Tracker`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=491700838#gid=491700838) · [9. `Historical_Tasks_Catalog`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=25717900#gid=25717900) · [10. `Core_Algorithms_Registry`](https://docs.google.com/spreadsheets/d/1kl5UEoJtUgxh6dbB0bJGO4TcqtfdxfSO4j-r-L9JrFk/edit?usp=sharing&gid=1804485187#gid=1804485187)
 <!-- METARANG-GOV-GRAPH:END -->
