@@ -29,19 +29,23 @@ RAW_CONSTITUTION_URL = (
 TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 HEADERS = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
 
-REQUIRED_CHECKS = [
-    "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
-    "auto-ci / ci-summary-gate",
-    "security-gate / security-summary-gate",
-    "arbitration-gate / governance-arbitration-quorum",
-    "ai-spec-gate / gemini-spec-hard-gate",
-]
-STAGING_REQUIRED_CHECKS = [
-    "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
-    "auto-ci / ci-summary-gate",
-    "arbitration-gate / governance-arbitration-quorum",
-]
-CI_ACTIONS_EXTRA_CHECK = "unit-tests"
+_SCRIPTS_DIR = str(pathlib.Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from branch_protection_policy import (  # noqa: E402
+    CANONICAL_REQUIRED_CHECKS,
+    CI_ACTIONS_EXTRA_CHECK,
+    DIRECT_MAIN_BOT_WRITE_EXEMPT_REPOS,
+    REQUIRED_CHECKS,
+    STAGING_REQUIRED_CHECKS,
+    build_main_protection_payload,
+    build_staging_protection_payload,
+    compute_branch_drift as _compute_branch_drift,
+    is_direct_main_bot_write_exempt,
+    resolve_main_required_checks,
+    should_enforce_admins_on_main,
+)
 
 
 def load_json_source(local_path: pathlib.Path, fallback_url: str) -> dict[str, Any]:
@@ -52,94 +56,6 @@ def load_json_source(local_path: pathlib.Path, fallback_url: str) -> dict[str, A
     req = urllib.request.Request(fallback_url, headers={"User-Agent": "metarang-standards-cli"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
-
-
-def build_main_protection_payload(
-    repo_cfg: dict[str, Any],
-    require_codeowners: bool = True,
-    enforce_admins: bool = True,
-) -> dict[str, Any]:
-    contexts = list(REQUIRED_CHECKS)
-    if str(repo_cfg.get("ci_profile", "")).strip().lower() == "github-actions":
-        contexts.append(CI_ACTIONS_EXTRA_CHECK)
-    return {
-        "required_status_checks": {"strict": True, "contexts": contexts},
-        "enforce_admins": bool(enforce_admins),
-        "required_pull_request_reviews": {
-            "dismiss_stale_reviews": True,
-            "require_code_owner_reviews": bool(require_codeowners),
-            "required_approving_review_count": 1,
-        },
-        "restrictions": None,
-        "required_linear_history": True,
-        "allow_force_pushes": False,
-        "allow_deletions": False,
-    }
-
-
-def build_staging_protection_payload() -> dict[str, Any]:
-    return {
-        "required_status_checks": {"strict": True, "contexts": list(STAGING_REQUIRED_CHECKS)},
-        "enforce_admins": False,
-        "required_pull_request_reviews": {
-            "dismiss_stale_reviews": True,
-            "require_code_owner_reviews": False,
-            "required_approving_review_count": 1,
-        },
-        "restrictions": None,
-        "required_linear_history": True,
-        "allow_force_pushes": False,
-        "allow_deletions": False,
-    }
-
-
-def _compute_branch_drift(
-    prot_status: int,
-    existing_prot: Any,
-    desired_payload: dict[str, Any],
-    branch_label: str,
-) -> list[str]:
-    if prot_status != 200 or not isinstance(existing_prot, dict):
-        return [f"{branch_label}:unprotected(http={prot_status})"]
-    reasons: list[str] = []
-    rsc = existing_prot.get("required_status_checks") or {}
-    want_rsc = desired_payload["required_status_checks"]
-    if bool(rsc.get("strict")) != bool(want_rsc["strict"]):
-        reasons.append(f"{branch_label}:strict={bool(rsc.get('strict'))}!=expected({bool(want_rsc['strict'])})")
-    live_ctx = set(rsc.get("contexts") or [])
-    if not live_ctx and isinstance(rsc.get("checks"), list):
-        live_ctx = {str(c.get("context")) for c in rsc["checks"] if isinstance(c, dict) and c.get("context")}
-    want_ctx = set(want_rsc["contexts"])
-    missing_ctx = sorted(want_ctx - live_ctx)
-    extra_ctx = sorted(live_ctx - want_ctx)
-    if missing_ctx:
-        reasons.append(f"{branch_label}:missing_checks={missing_ctx}")
-    if extra_ctx:
-        reasons.append(f"{branch_label}:extra_checks={extra_ctx}")
-    live_admins = bool((existing_prot.get("enforce_admins") or {}).get("enabled"))
-    if live_admins != bool(desired_payload["enforce_admins"]):
-        reasons.append(f"{branch_label}:enforce_admins={live_admins}!=expected({bool(desired_payload['enforce_admins'])})")
-    pr_rev = existing_prot.get("required_pull_request_reviews") or {}
-    want_rev = desired_payload["required_pull_request_reviews"]
-    if bool(pr_rev.get("require_code_owner_reviews")) != bool(want_rev["require_code_owner_reviews"]):
-        reasons.append(
-            f"{branch_label}:require_code_owner_reviews={bool(pr_rev.get('require_code_owner_reviews'))}"
-            f"!=expected({bool(want_rev['require_code_owner_reviews'])})"
-        )
-    if int(pr_rev.get("required_approving_review_count") or 0) != int(want_rev["required_approving_review_count"]):
-        reasons.append(
-            f"{branch_label}:approvals={int(pr_rev.get('required_approving_review_count') or 0)}"
-            f"!=expected({int(want_rev['required_approving_review_count'])})"
-        )
-    if bool(pr_rev.get("dismiss_stale_reviews")) != bool(want_rev["dismiss_stale_reviews"]):
-        reasons.append(f"{branch_label}:dismiss_stale_reviews={bool(pr_rev.get('dismiss_stale_reviews'))}")
-    if bool((existing_prot.get("required_linear_history") or {}).get("enabled")) != bool(desired_payload["required_linear_history"]):
-        reasons.append(f"{branch_label}:required_linear_history_drift")
-    if bool((existing_prot.get("allow_force_pushes") or {}).get("enabled")) != bool(desired_payload["allow_force_pushes"]):
-        reasons.append(f"{branch_label}:allow_force_pushes_drift")
-    if bool((existing_prot.get("allow_deletions") or {}).get("enabled")) != bool(desired_payload["allow_deletions"]):
-        reasons.append(f"{branch_label}:allow_deletions_drift")
-    return reasons
 
 
 def make_http_requester(token: str) -> Callable[[str, str, dict[str, Any] | None], tuple[int, Any]]:
@@ -226,20 +142,25 @@ def configure_one(
     is_gov_repo = name in (control_plane_repos or set())
     prot_st, existing_prot = requester("GET", f"repos/{target_org}/{name}/branches/{default_branch}/protection", None)
     has_co = _has_codeowners(requester, target_org, name)
-    if is_gov_repo and not has_co:
+    if (is_gov_repo or apply) and not has_co:
         raise RuntimeError(f"Refusing to enable require_code_owner_reviews on {target_org}/{name}: CODEOWNERS missing")
-    require_codeowners = bool(has_co)
+    require_codeowners = True
+    effective_enforce_admins = should_enforce_admins_on_main(repo_cfg, enforce_admins_enabled=enforce_admins)
     main_payload = build_main_protection_payload(
-        repo_cfg, require_codeowners=require_codeowners, enforce_admins=enforce_admins
+        repo_cfg, require_codeowners=require_codeowners, enforce_admins=effective_enforce_admins
     )
-    drift_reasons = _compute_branch_drift(prot_st, existing_prot, main_payload, default_branch)
+    main_drift_reasons = _compute_branch_drift(prot_st, existing_prot, main_payload, default_branch)
+    if not has_co:
+        main_drift_reasons.append(f"{default_branch}:missing_codeowners_file")
 
     dokploy_stage = bool(repo_cfg.get("dokploy_stage_enabled"))
     stage_branch = str(repo_cfg.get("stage_branch") or "staging").strip()
     staging_payload = build_staging_protection_payload() if dokploy_stage else None
+    staging_drift_reasons: list[str] = []
     if staging_payload is not None:
         stg_st, existing_stg_prot = requester("GET", f"repos/{target_org}/{name}/branches/{stage_branch}/protection", None)
-        drift_reasons.extend(_compute_branch_drift(stg_st, existing_stg_prot, staging_payload, stage_branch))
+        staging_drift_reasons = _compute_branch_drift(stg_st, existing_stg_prot, staging_payload, stage_branch)
+    drift_reasons = [*main_drift_reasons, *staging_drift_reasons]
 
     if apply:
         _assert_ok(*requester("PATCH", f"repos/{target_org}/{name}", {
@@ -260,12 +181,18 @@ def configure_one(
     return {
         "repo": name,
         "default_branch": default_branch,
+        "direct_main_bot_write_exempt": is_direct_main_bot_write_exempt(repo_cfg),
         "main_checks": main_payload["required_status_checks"]["contexts"],
         "enforce_admins": main_payload["enforce_admins"],
         "require_code_owner_reviews": require_codeowners,
         "has_codeowners": has_co,
         "dokploy_stage_enabled": dokploy_stage,
         "stage_branch": stage_branch if dokploy_stage else None,
+        "staging_checks": staging_payload["required_status_checks"]["contexts"] if staging_payload else None,
+        "main_drifted": bool(main_drift_reasons),
+        "main_drift_reasons": main_drift_reasons,
+        "staging_drifted": bool(staging_drift_reasons),
+        "staging_drift_reasons": staging_drift_reasons,
         "drifted": bool(drift_reasons),
         "drift_reasons": drift_reasons,
         "applied": bool(apply),
@@ -324,7 +251,6 @@ def main(argv: list[str] | None = None) -> int:
         for r in repos
     ]
     if args.sync_rulesets:
-        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
         from ruleset_standards import sync_repo_ruleset  # noqa: PLC0415
 
         app_id = args.governance_app_id or int(os.getenv("GOVERNANCE_APP_ID", "0") or "0") or None
@@ -340,13 +266,22 @@ def main(argv: list[str] | None = None) -> int:
                 apply=apply_changes,
             )
     drifted_count = sum(1 for res in results if res.get("drifted"))
+    main_drifted_count = sum(1 for res in results if res.get("main_drifted"))
+    staging_evaluated = sum(1 for res in results if res.get("dokploy_stage_enabled"))
+    staging_drifted_count = sum(1 for res in results if res.get("staging_drifted"))
     print(
         json.dumps(
             {
                 "mode": "APPLY" if apply_changes else "DRY-RUN",
                 "count": len(results),
+                "protected_branches_evaluated": len(results) + staging_evaluated,
                 "drifted_count": drifted_count,
                 "compliant_count": len(results) - drifted_count,
+                "main_drifted_count": main_drifted_count,
+                "main_compliant_count": len(results) - main_drifted_count,
+                "staging_evaluated_count": staging_evaluated,
+                "staging_drifted_count": staging_drifted_count,
+                "staging_compliant_count": staging_evaluated - staging_drifted_count,
                 "results": results,
             },
             indent=2,

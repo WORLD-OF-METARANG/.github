@@ -99,14 +99,7 @@ class TestOrgGithubWorkflowsAndScripts(unittest.TestCase):
         self.assertEqual(len(mod.REQUIRED_CHECKS), 5)
         self.assertIn("security-gate / security-summary-gate", mod.REQUIRED_CHECKS)
         self.assertIn("arbitration-gate / governance-arbitration-quorum", mod.REQUIRED_CHECKS)
-        self.assertEqual(
-            mod.STAGING_REQUIRED_CHECKS,
-            [
-                "governance / Validate Conventional Title, Citizen-ID, DCO & Hub Metadata",
-                "auto-ci / ci-summary-gate",
-                "arbitration-gate / governance-arbitration-quorum",
-            ],
-        )
+        self.assertEqual(mod.STAGING_REQUIRED_CHECKS, list(mod.REQUIRED_CHECKS))
 
         # Verify ci-actions profile adds unit-tests
         ci_payload = mod.build_main_protection_payload(
