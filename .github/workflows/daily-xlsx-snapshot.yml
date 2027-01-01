@@ -1,0 +1,85 @@
+name: Daily Master Sheet XLSX Snapshot & Release Archive
+
+on:
+  schedule:
+    - cron: "45 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run export, anti-poisoning, sanitization & JSON extraction without publishing Release"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: dotgithub-daily-xlsx-snapshot-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  xlsx-snapshot:
+    name: "Export, Sanitize & Archive Daily Master Sheet .xlsx"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout .github repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Checkout public task-hub sheet manifest fallback
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: WORLD-OF-METARANG/task-hub
+          path: _task_hub_manifest
+          sparse-checkout: |
+            ledger/sheets
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned Python dependencies
+        run: python3 -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Export, Anti-Poison Check, Sanitize Metadata & Extract JSON
+        env:
+          MASTER_SHEET_PUBLIC_URL: ${{ vars.MASTER_SHEET_PUBLIC_URL || secrets.MASTER_SHEET_PUBLIC_URL }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          SNAP_DATE="$(date -u +%Y-%m-%d)"
+          OUT_DIR="/tmp/metarang-xlsx-snapshot"
+          rm -rf "${OUT_DIR}" && mkdir -p "${OUT_DIR}"
+          RAW_XLSX="${OUT_DIR}/raw-master-sheet.xlsx"
+          DATED_XLSX="${OUT_DIR}/metarang-master-sheet-${SNAP_DATE}.xlsx"
+          LATEST_XLSX="${OUT_DIR}/metarang-master-sheet-latest.xlsx"
+          LATEST_JSON="${OUT_DIR}/metarang-master-sheet-latest.json"
+
+          python3 -B scripts/xlsx_snapshot/export.py -o "${RAW_XLSX}" --manifest-dir "_task_hub_manifest/ledger/sheets"
+          python3 -B scripts/xlsx_snapshot/sanitize.py "${RAW_XLSX}" -o "${DATED_XLSX}" --date "${SNAP_DATE}"
+          cp "${DATED_XLSX}" "${LATEST_XLSX}"
+          python3 -B scripts/xlsx_snapshot/extract.py "${LATEST_XLSX}" -o "${LATEST_JSON}"
+          (cd "${OUT_DIR}" && sha256sum "metarang-master-sheet-${SNAP_DATE}.xlsx" "metarang-master-sheet-latest.xlsx" "metarang-master-sheet-latest.json" > SHA256SUMS.txt)
+          rm -rf _task_hub_manifest
+
+      - name: Publish Sanitized .xlsx & JSON Archive to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            echo "Dry-run enabled; skipping GitHub Release upload."
+            exit 0
+          fi
+          SNAP_DATE="$(date -u +%Y-%m-%d)"
+          OUT_DIR="/tmp/metarang-xlsx-snapshot"
+          for TAG in "daily-xlsx-latest" "xlsx-snapshot-${SNAP_DATE}"; do
+            if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+              gh release upload "${TAG}" "${OUT_DIR}/metarang-master-sheet-latest.xlsx" "${OUT_DIR}/metarang-master-sheet-latest.json" "${OUT_DIR}/metarang-master-sheet-${SNAP_DATE}.xlsx" "${OUT_DIR}/SHA256SUMS.txt" --clobber --repo "${GITHUB_REPOSITORY}"
+            else
+              gh release create "${TAG}" "${OUT_DIR}/metarang-master-sheet-latest.xlsx" "${OUT_DIR}/metarang-master-sheet-latest.json" "${OUT_DIR}/metarang-master-sheet-${SNAP_DATE}.xlsx" "${OUT_DIR}/SHA256SUMS.txt" --title "WORLD-OF-METARANG Master Sheet Snapshot (${TAG})" --notes "Automated anti-poisoned & metadata-sanitized Master Sheet .xlsx and JSON archive." --repo "${GITHUB_REPOSITORY}"
+            fi
+          done
